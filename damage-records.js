@@ -259,38 +259,160 @@ async function loadEquipment() {
 // EQUIPMENT SELECT
 // =========================================
 
-function populateEquipmentSelect() {
 
-    const list = document.getElementById("equipmentOptions");
-    list.innerHTML = "";
+// =========================================
+// DROPDOWN PENCARIAN PERALATAN
+// =========================================
 
-    allEquipment.forEach(equipment => {
-        const option = document.createElement("option");
-        option.value = `${equipment.code} - ${equipment.name}`;
-        list.appendChild(option);
+const equipmentSearchInput =
+    document.getElementById("equipmentSearch");
+
+const equipmentDropdown =
+    document.getElementById("equipmentDropdown");
+
+const equipmentIdInput =
+    document.getElementById("equipmentId");
+
+const equipmentTypeDisplay =
+    document.getElementById("equipmentTypeDisplay");
+
+const clearEquipmentSearch =
+    document.getElementById("clearEquipmentSearch");
+
+
+// Tampilkan daftar peralatan yang cocok dengan pencarian.
+function renderEquipmentDropdown(keyword = "") {
+
+    const search = keyword.trim().toLowerCase();
+
+    const filteredEquipment = allEquipment.filter(item => {
+        const searchableText = [
+            item.code,
+            item.name,
+            item.item_type
+        ]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
+
+        return searchableText.includes(search);
     });
+
+    if (filteredEquipment.length === 0) {
+        equipmentDropdown.innerHTML = `
+            <div class="equipment-dropdown-empty">
+                Peralatan tidak ditemukan.
+            </div>
+        `;
+    } else {
+        equipmentDropdown.innerHTML = filteredEquipment
+            .map(item => `
+                <button
+                    type="button"
+                    class="equipment-option"
+                    data-equipment-id="${escapeHtml(item.id)}"
+                >
+                    <span class="equipment-option-code">
+                        ${escapeHtml(item.code || "-")}
+                    </span>
+
+                    <span class="equipment-option-info">
+                        <strong>${escapeHtml(item.name || "-")}</strong>
+                        <small>${escapeHtml(item.item_type || "-")}</small>
+                    </span>
+                </button>
+            `)
+            .join("");
+    }
+
+    equipmentDropdown.classList.remove("hidden");
+}
+
+
+// Pilih peralatan.
+function selectEquipment(equipment) {
+
+    equipmentSearchInput.value =
+        `${equipment.code} - ${equipment.name}`;
+
+    equipmentIdInput.value =
+        equipment.id;
+
+    equipmentTypeDisplay.value =
+        equipment.item_type || "-";
+
+    equipmentDropdown.classList.add("hidden");
 
 }
 
 
+// Ketika kolom pencarian diklik.
+equipmentSearchInput.addEventListener("focus", () => {
 
-
-// Cari peralatan dan isi jenisnya secara otomatis.
-const equipmentSearchInput = document.getElementById("equipmentSearch");
-equipmentSearchInput.addEventListener("input", () => {
-    const selected = allEquipment.find(item =>
-        `${item.code} - ${item.name}`.toLowerCase() ===
-        equipmentSearchInput.value.trim().toLowerCase()
+    renderEquipmentDropdown(
+        equipmentSearchInput.value
     );
 
-    document.getElementById("equipmentId").value = selected?.id || "";
-    document.getElementById("equipmentTypeDisplay").value =
-        selected?.item_type || "";
-
-    if (!selected && equipmentSearchInput.value.trim()) {
-        document.getElementById("equipmentTypeDisplay").value = "";
-    }
 });
+
+
+// Ketika pengguna mengetik.
+equipmentSearchInput.addEventListener("input", () => {
+
+    // Pilihan lama dibatalkan jika teks diubah.
+    equipmentIdInput.value = "";
+    equipmentTypeDisplay.value = "";
+
+    renderEquipmentDropdown(
+        equipmentSearchInput.value
+    );
+
+});
+
+
+// Ketika salah satu peralatan dipilih.
+equipmentDropdown.addEventListener("click", event => {
+
+    const option = event.target.closest(".equipment-option");
+
+    if (!option) return;
+
+    const equipment = allEquipment.find(item =>
+        item.id === option.dataset.equipmentId
+    );
+
+    if (equipment) {
+        selectEquipment(equipment);
+    }
+
+});
+
+
+// Tombol untuk menghapus pilihan.
+clearEquipmentSearch.addEventListener("click", () => {
+
+    equipmentSearchInput.value = "";
+    equipmentIdInput.value = "";
+    equipmentTypeDisplay.value = "";
+
+    equipmentSearchInput.focus();
+
+    renderEquipmentDropdown("");
+
+});
+
+
+// Tutup dropdown ketika pengguna mengklik area lain.
+document.addEventListener("click", event => {
+
+    if (!event.target.closest(".equipment-select-wrapper")) {
+        equipmentDropdown.classList.add("hidden");
+    }
+
+});
+
+
+// Pastikan pilihan peralatan valid sebelum formulir disimpan.
 
 // =========================================
 // LOAD DAMAGE RECORDS
