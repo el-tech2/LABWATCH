@@ -10,7 +10,7 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>Peralatan - LABWATCH</title>
+    <title>Equipment - LABWATCH</title>
 
     <link
         rel="stylesheet"
@@ -65,7 +65,7 @@
                 class="nav-item active"
             >
                 <span>▣</span>
-                Peralatan
+                Equipment
             </a>
 
 
@@ -141,7 +141,7 @@
                 </p>
 
                 <h1>
-                    Peralatan
+                    Equipment
                 </h1>
 
             </div>
@@ -183,11 +183,11 @@
             <div>
 
                 <span class="page-label">
-                    PENGELOLAAN PERALATAN
+                    EQUIPMENT MANAGEMENT
                 </span>
 
                 <h2>
-                    Laboratory Peralatan
+                    Laboratory Equipment
                 </h2>
 
                 <p>
@@ -201,11 +201,11 @@
             <!-- Hanya ADMIN yang bisa melihat tombol ini -->
 
             <button
-                id="addPeralatanButton"
+                id="addEquipmentButton"
                 class="primary-button"
             >
                 <span>+</span>
-                Tambah Peralatan
+                Tambah Equipment
             </button>
 
         </section>
@@ -239,7 +239,7 @@
                 <input
                     type="text"
                     id="searchInput"
-                    placeholder="Cari kode, nama, merek, atau lokasi..."
+                    placeholder="Cari kode, nama, brand, atau lokasi..."
                 >
 
             </div>
@@ -323,7 +323,7 @@
                 <div>
 
                     <h3>
-                        Peralatan List
+                        Equipment List
                     </h3>
 
                     <p id="equipmentCount">
@@ -348,38 +348,35 @@
                             </th>
 
                             <th>
-                                Kode
+                                Code
                             </th>
 
                             <th>
-                                Peralatan
+                                Equipment
                             </th>
 
                             <th>
-                                Kategori
+                                Category
                             </th>
 
                             <th>
-                                Merek / Model
+                                Brand / Model
                             </th>
 
                             <th>
-                                Lokasi
+                                Location
                             </th>
 
                             <th>
-                                Kondisi
+                                Condition
                             </th>
 
                             <th>
                                 Status
                             </th>
 
-                            <th>Jumlah Servis</th>
-                            <th>Lama Perbaikan</th>
-
                             <th>
-                                Aksi
+                                Action
                             </th>
 
                         </tr>
@@ -392,7 +389,7 @@
                         <tr>
 
                             <td
-                                colspan="11"
+                                colspan="9"
                                 class="table-loading"
                             >
                                 Loading equipment...
@@ -431,11 +428,11 @@
             <div>
 
                 <span class="modal-label">
-                    PENGELOLAAN PERALATAN
+                    EQUIPMENT MANAGEMENT
                 </span>
 
                 <h2 id="modalTitle">
-                    Tambah Peralatan
+                    Tambah Equipment
                 </h2>
 
             </div>
@@ -474,13 +471,13 @@
 
                     <div class="form-group">
 
-                        <label for="equipmentKode">
-                            Peralatan Kode
+                        <label for="equipmentCode">
+                            Equipment Code
                         </label>
 
                         <input
                             type="text"
-                            id="equipmentKode"
+                            id="equipmentCode"
                             placeholder="Kode dibuat otomatis"
                             readonly
                         >
@@ -497,7 +494,7 @@
                     <div class="form-group">
 
                         <label for="equipmentType">
-                            Jenis Peralatan
+                            Item Type
                             <span>*</span>
                         </label>
 
@@ -585,7 +582,7 @@
                 <div class="form-group">
 
                     <label for="equipmentName">
-                        Nama Peralatan
+                        Equipment Name
                         <span>*</span>
                     </label>
 
@@ -603,14 +600,14 @@
 
                 <div class="form-group">
 
-                    <label for="equipmentKategori">
-                        Kategori
+                    <label for="equipmentCategory">
+                        Category
                         <span>*</span>
                     </label>
 
                     <input
                         type="text"
-                        id="equipmentKategori"
+                        id="equipmentCategory"
                         placeholder="Contoh: Komputer"
                         required
                     >
@@ -622,13 +619,13 @@
 
                 <div class="form-group">
 
-                    <label for="equipmentMerek">
-                        Merek
+                    <label for="equipmentBrand">
+                        Brand
                     </label>
 
                     <input
                         type="text"
-                        id="equipmentMerek"
+                        id="equipmentBrand"
                         placeholder="Contoh: Lenovo"
                     >
 
@@ -657,7 +654,7 @@
                 <div class="form-group">
 
                     <label for="purchaseYear">
-                        Tahun Pembelian
+                        Purchase Year
                     </label>
 
                     <input
@@ -675,14 +672,14 @@
 
                 <div class="form-group">
 
-                    <label for="labLokasi">
-                        Lokasi Laboratorium
+                    <label for="labLocation">
+                        Lab Location
                         <span>*</span>
                     </label>
 
                     <input
                         type="text"
-                        id="labLokasi"
+                        id="labLocation"
                         placeholder="Contoh: Lab Komputer 1"
                         required
                     >
@@ -694,13 +691,13 @@
 
                 <div class="form-group">
 
-                    <label for="equipmentKondisi">
-                        Kondisi
+                    <label for="equipmentCondition">
+                        Condition
                         <span>*</span>
                     </label>
 
                     <select
-                        id="equipmentKondisi"
+                        id="equipmentCondition"
                         required
                     >
 
@@ -765,7 +762,7 @@
                 <div class="form-group">
 
                     <label for="lastMaintenanceDate">
-                        Pemeliharaan Terakhir
+                        Last Maintenance
                     </label>
 
                     <input
@@ -794,10 +791,10 @@
 
                 <button
                     type="submit"
-                    id="savePeralatanButton"
+                    id="saveEquipmentButton"
                     class="primary-button"
                 >
-                    Simpan Peralatan
+                    Simpan Equipment
                 </button>
 
             </div>

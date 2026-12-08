@@ -1,10 +1,10 @@
 
-<!DOCJENIS html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pemeliharaan - LABWATCH</title>
+    <title>Maintenance - LABWATCH</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -26,7 +26,7 @@
             </a>
 
             <a href="equipment.html" class="nav-item">
-                <span>▣</span> Peralatan
+                <span>▣</span> Equipment
             </a>
 
             <a href="damage.html" class="nav-item">
@@ -34,7 +34,7 @@
             </a>
 
             <a href="maintenance.html" class="nav-item active">
-                <span>⚙</span> Pemeliharaan
+                <span>⚙</span> Maintenance
             </a>
         </div>
 
@@ -59,7 +59,7 @@
         <header class="topbar">
             <div>
                 <span class="page-label">LABORATORY MANAGEMENT</span>
-                <h1>Pemeliharaan</h1>
+                <h1>Maintenance</h1>
             </div>
 
             <div class="user-info">
@@ -74,16 +74,16 @@
         <!-- PAGE HEADER -->
         <section class="page-header">
             <div>
-                <span class="page-label">PENGELOLAAN PERBAIKAN</span>
-                <h2>Peralatan Pemeliharaan</h2>
+                <span class="page-label">MAINTENANCE MANAGEMENT</span>
+                <h2>Equipment Maintenance</h2>
                 <p>
                     Catat dan pantau seluruh kegiatan maintenance
                     peralatan laboratorium.
                 </p>
             </div>
 
-            <button id="addPemeliharaanButton" class="primary-button">
-                + Tambah Pemeliharaan
+            <button id="addMaintenanceButton" class="primary-button">
+                + Tambah Maintenance
             </button>
         </section>
 
@@ -95,26 +95,26 @@
             <div class="maintenance-overview">
 
                 <div class="maintenance-box">
-                    <span>Total Pemeliharaan</span>
-                    <strong id="totalPemeliharaan">0</strong>
+                    <span>Total Maintenance</span>
+                    <strong id="totalMaintenance">0</strong>
                     <small>seluruh histori</small>
                 </div>
 
                 <div class="maintenance-box">
-                    <span>Pemeliharaan Bulan Ini</span>
-                    <strong id="monthlyPemeliharaan">0</strong>
+                    <span>Maintenance Bulan Ini</span>
+                    <strong id="monthlyMaintenance">0</strong>
                     <small>kegiatan bulan berjalan</small>
                 </div>
 
                 <div class="maintenance-box">
-                    <span>Pemeliharaan Mendatang</span>
-                    <strong id="upcomingPemeliharaan">0</strong>
+                    <span>Maintenance Mendatang</span>
+                    <strong id="upcomingMaintenance">0</strong>
                     <small>jadwal berikutnya</small>
                 </div>
 
                 <div class="maintenance-box">
                     <span>Terlambat</span>
-                    <strong id="overduePemeliharaan">0</strong>
+                    <strong id="overdueMaintenance">0</strong>
                     <small>perlu diperiksa</small>
                 </div>
 
@@ -152,7 +152,7 @@
         <!-- MAINTENANCE TABLE -->
         <section class="equipment-card">
             <div class="table-header">
-                <h3>Riwayat Pemeliharaan</h3>
+                <h3>Maintenance History</h3>
                 <p id="maintenanceCount">0 records</p>
             </div>
 
@@ -163,10 +163,10 @@
                             <th>NO</th>
                             <th>DATE</th>
                             <th>EQUIPMENT</th>
-                            <th>JENIS</th>
-                            <th>TEKNISI</th>
-                            <th>DURASI</th>
-                            <th>HASIL</th>
+                            <th>TYPE</th>
+                            <th>TECHNICIAN</th>
+                            <th>DURATION</th>
+                            <th>RESULT</th>
                             <th>NEXT MAINTENANCE</th>
                             <th>ACTION</th>
                         </tr>
@@ -196,7 +196,7 @@
 
         <div class="modal-header">
             <div>
-                <h3 id="modalTitle">Tambah Pemeliharaan</h3>
+                <h3 id="modalTitle">Tambah Maintenance</h3>
                 <p>Masukkan data maintenance equipment.</p>
             </div>
 
@@ -234,18 +234,18 @@
                 <!-- EQUIPMENT -->
                 <div class="form-group">
                     <label for="equipmentId">
-                        Peralatan <span>*</span>
+                        Equipment <span>*</span>
                     </label>
 
                     <select id="equipmentId" required>
-                        <option value="">Pilih Peralatan</option>
+                        <option value="">Pilih Equipment</option>
                     </select>
                 </div>
 
                 <!-- MAINTENANCE DATE -->
                 <div class="form-group">
                     <label for="maintenanceDate">
-                        Tanggal Pemeliharaan <span>*</span>
+                        Tanggal Maintenance <span>*</span>
                     </label>
 
                     <input
@@ -255,14 +255,14 @@
                     >
                 </div>
 
-                <!-- MAINTENANCE JENIS -->
+                <!-- MAINTENANCE TYPE -->
                 <div class="form-group">
                     <label for="maintenanceType">
-                        Jenis Pemeliharaan <span>*</span>
+                        Jenis Maintenance <span>*</span>
                     </label>
 
                     <select id="maintenanceType" required>
-                        <option value="">Pilih Jenis Perbaikan Pemeliharaan</option>
+                        <option value="">Pilih Jenis</option>
                         <option value="rutin">Rutin</option>
                         <option value="perbaikan">Perbaikan</option>
                         <option value="penggantian_komponen">
@@ -272,28 +272,21 @@
                     </select>
                 </div>
 
-                <!-- TEKNISI -->
+                <!-- TECHNICIAN -->
                 <div class="form-group">
                     <label for="technicianId">
-                        Teknisi <span>*</span>
+                        Technician <span>*</span>
                     </label>
 
-                    <input
-                        type="text"
-                        id="technicianNameInput"
-                        list="technicianOptions"
-                        placeholder="Ketik atau pilih nama teknisi"
-                        autocomplete="off"
-                        required
-                    >
-                    <datalist id="technicianOptions"></datalist>
-                    <input type="hidden" id="technicianId">
+                    <select id="technicianId" required>
+                        <option value="">Pilih Technician</option>
+                    </select>
                 </div>
 
                 <!-- START TIME -->
                 <div class="form-group">
                     <label for="startedAt">
-                        Waktu Mulai Perbaikan <span>*</span>
+                        Waktu Mulai Servis <span>*</span>
                     </label>
 
                     <input
@@ -311,7 +304,7 @@
                 <!-- COMPLETED TIME -->
                 <div class="form-group">
                     <label for="completedAt">
-                        Waktu Selesai Perbaikan
+                        Waktu Selesai Servis
                     </label>
 
                     <input
@@ -328,7 +321,7 @@
                 <!-- EQUIPMENT CONDITION AFTER MAINTENANCE -->
                 <div class="form-group full">
                     <label for="equipmentUsable">
-                        Kondisi Alat Setelah Pemeliharaan
+                        Kondisi Alat Setelah Maintenance
                     </label>
 
                     <select id="equipmentUsable">
@@ -343,9 +336,9 @@
                     </small>
                 </div>
 
-                <!-- DURASI PREVIEW -->
+                <!-- DURATION PREVIEW -->
                 <div class="form-group full">
-                    <label>Lama Perbaikan</label>
+                    <label>Durasi Servis</label>
 
                     <div
                         id="durationPreview"
@@ -359,7 +352,7 @@
                 <!-- DESCRIPTION -->
                 <div class="form-group full">
                     <label for="description">
-                        Deskripsi Pemeliharaan
+                        Deskripsi Maintenance
                     </label>
 
                     <textarea
@@ -368,10 +361,10 @@
                     ></textarea>
                 </div>
 
-                <!-- HASIL -->
+                <!-- RESULT -->
                 <div class="form-group full">
                     <label for="result">
-                        Hasil Pemeliharaan
+                        Hasil Maintenance
                     </label>
 
                     <textarea
@@ -382,13 +375,13 @@
 
                 <!-- NEXT MAINTENANCE -->
                 <div class="form-group">
-                    <label for="nextPemeliharaanDate">
-                        Pemeliharaan Berikutnya
+                    <label for="nextMaintenanceDate">
+                        Maintenance Berikutnya
                     </label>
 
                     <input
                         type="date"
-                        id="nextPemeliharaanDate"
+                        id="nextMaintenanceDate"
                     >
                 </div>
 
@@ -406,10 +399,10 @@
 
                 <button
                     type="submit"
-                    id="savePemeliharaanButton"
+                    id="saveMaintenanceButton"
                     class="primary-button"
                 >
-                    Simpan Pemeliharaan
+                    Simpan Maintenance
                 </button>
 
             </div>

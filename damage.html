@@ -9,7 +9,7 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>Laporan Kerusakan - LABWATCH</title>
+    <title>Damage Records - LABWATCH</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -72,7 +72,7 @@
                 class="nav-item active"
             >
                 <span>⚠</span>
-                Laporan Kerusakan
+                Damage Records
             </a>
 
 
@@ -137,7 +137,7 @@
                 </div>
 
                 <h1>
-                    Laporan Kerusakan
+                    Damage Records
                 </h1>
 
             </div>
@@ -181,7 +181,7 @@
                 </div>
 
                 <h2>
-                    Riwayat Kerusakan Peralatan
+                    Equipment Damage History
                 </h2>
 
                 <p>
@@ -196,7 +196,7 @@
                 id="addDamageButton"
                 class="primary-button"
             >
-                + Tambah Laporan Kerusakan
+                + Tambah Damage Record
             </button>
 
         </section>
@@ -215,7 +215,7 @@
                 <input
                     type="text"
                     id="searchInput"
-                    placeholder="Cari peralatan atau jenis kerusakan..."
+                    placeholder="Cari equipment atau jenis kerusakan..."
                 >
 
             </div>
@@ -224,7 +224,7 @@
             <select id="severityFilter">
 
                 <option value="">
-                    Semua Tingkat Kerusakan
+                    Semua Severity
                 </option>
 
                 <option value="ringan">
@@ -284,7 +284,7 @@
                 <div>
 
                     <h3>
-                        Riwayat Kerusakan
+                        Damage History
                     </h3>
 
                     <span id="recordCount">
@@ -309,19 +309,19 @@
                             </th>
 
                             <th>
-                                TANGGAL
+                                DATE
                             </th>
 
                             <th>
-                                PERALATAN
+                                EQUIPMENT
                             </th>
 
                             <th>
-                                JENIS KERUSAKAN
+                                DAMAGE TYPE
                             </th>
 
                             <th>
-                                TINGKAT KERUSAKAN
+                                SEVERITY
                             </th>
 
                             <th>
@@ -329,7 +329,7 @@
                             </th>
 
                             <th>
-                                AKSI
+                                ACTION
                             </th>
 
                         </tr>
@@ -430,7 +430,7 @@
             <div class="form-grid">
 
 
-                <!-- PERALATAN -->
+                <!-- EQUIPMENT -->
 
                 <div class="form-group">
 
@@ -439,29 +439,22 @@
                         <span>*</span>
                     </label>
 
-                    <input
-                        type="text"
-                        id="equipmentSearch"
-                        list="equipmentOptions"
-                        placeholder="Cari kode atau nama peralatan..."
-                        autocomplete="off"
+                    <select
+                        id="equipmentId"
                         required
                     >
-                    <datalist id="equipmentOptions"></datalist>
-                    <input type="hidden" id="equipmentId">
 
-                    <small>Pilih peralatan dari hasil pencarian.</small>
+                        <option value="">
+                            Pilih Equipment
+                        </option>
 
-                </div>
+                    </select>
 
-                <div class="form-group">
-                    <label for="equipmentTypeDisplay">Jenis Peralatan</label>
-                    <input type="text" id="equipmentTypeDisplay" placeholder="Terisi otomatis" readonly disabled>
                 </div>
 
 
 
-                <!-- TANGGAL -->
+                <!-- DATE -->
 
                 <div class="form-group">
 
@@ -480,7 +473,7 @@
 
 
 
-                <!-- JENIS KERUSAKAN -->
+                <!-- DAMAGE TYPE -->
 
                 <div class="form-group full">
 
@@ -500,7 +493,7 @@
 
 
 
-                <!-- TINGKAT KERUSAKAN -->
+                <!-- SEVERITY -->
 
                 <div class="form-group">
 

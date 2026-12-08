@@ -6,7 +6,6 @@ const client = window.supabaseClient;
 
 // GLOBAL VARIABLES
 let allEquipment = [];
-let maintenanceStats = {};
 let currentUser = null;
 let currentProfile = null;
 let editingEquipmentId = null;
@@ -19,13 +18,13 @@ const categoryFilter = document.getElementById("categoryFilter");
 const conditionFilter = document.getElementById("conditionFilter");
 const statusFilter = document.getElementById("statusFilter");
 const resetFilterButton = document.getElementById("resetFilterButton");
-const addEquipmentButton = document.getElementById("addPeralatanButton");
+const addEquipmentButton = document.getElementById("addEquipmentButton");
 const equipmentModal = document.getElementById("equipmentModal");
 const equipmentForm = document.getElementById("equipmentForm");
 const modalTitle = document.getElementById("modalTitle");
 const closeModalButton = document.getElementById("closeModalButton");
 const cancelModalButton = document.getElementById("cancelModalButton");
-const saveEquipmentButton = document.getElementById("savePeralatanButton");
+const saveEquipmentButton = document.getElementById("saveEquipmentButton");
 const pageMessage = document.getElementById("pageMessage");
 
 // =========================================
@@ -118,8 +117,8 @@ function applyRolePermissions() {
 async function loadEquipment() {
     equipmentTableBody.innerHTML = `
         <tr>
-            <td colspan="11" class="table-loading">
-                Memuat data peralatan...
+            <td colspan="9" class="table-loading">
+                Loading equipment...
             </td>
         </tr>
     `;
@@ -134,8 +133,8 @@ async function loadEquipment() {
 
         equipmentTableBody.innerHTML = `
             <tr>
-                <td colspan="11" class="table-loading error-text">
-                    Gagal mengambil data peralatan.
+                <td colspan="9" class="table-loading error-text">
+                    Gagal mengambil data equipment.
                 </td>
             </tr>
         `;
@@ -144,27 +143,6 @@ async function loadEquipment() {
     }
 
     allEquipment = data || [];
-
-    const { data: maintenanceRows, error: maintenanceError } = await client
-        .from("maintenance_records")
-        .select("equipment_id, started_at, completed_at");
-
-    maintenanceStats = {};
-    if (maintenanceError) {
-        console.error("Gagal memuat ringkasan servis:", maintenanceError);
-    } else {
-        (maintenanceRows || []).forEach(record => {
-            if (!maintenanceStats[record.equipment_id]) {
-                maintenanceStats[record.equipment_id] = { count: 0, activeStartedAt: null };
-            }
-            if (record.completed_at) {
-                maintenanceStats[record.equipment_id].count += 1;
-            } else if (record.started_at) {
-                maintenanceStats[record.equipment_id].activeStartedAt = record.started_at;
-            }
-        });
-    }
-
     renderEquipment(allEquipment);
 }
 
@@ -174,12 +152,12 @@ async function loadEquipment() {
 
 function renderEquipment(equipmentList) {
     equipmentCount.textContent =
-        `${equipmentList.length} peralatan`;
+        `${equipmentList.length} equipment`;
 
     if (equipmentList.length === 0) {
         equipmentTableBody.innerHTML = `
             <tr>
-                <td colspan="11" class="table-empty">
+                <td colspan="9" class="table-empty">
                     <div>
                         <strong>Tidak ada equipment</strong>
                         <span>Belum ada data yang sesuai dengan filter.</span>
@@ -217,17 +195,19 @@ function renderEquipment(equipmentList) {
                                     ✎
                                 </button>
 
-
+                                <button
+                                    type="button"
+                                    class="action-button delete"
+                                    onclick="deleteEquipment('${item.id}')"
+                                    title="Hapus"
+                                >
+                                    🗑
+                                </button>
                             `
                             : ""
                     }
                 </div>
             `;
-
-            const stats = maintenanceStats[item.id] || { count: 0, activeStartedAt: null };
-            const repairDays = stats.activeStartedAt
-                ? Math.max(1, Math.ceil((Date.now() - new Date(stats.activeStartedAt).getTime()) / 86400000))
-                : 0;
 
             return `
                 <tr>
@@ -271,9 +251,6 @@ function renderEquipment(equipmentList) {
                             ${formatStatus(item.status)}
                         </span>
                     </td>
-
-                    <td>${stats.count} kali</td>
-                    <td>${item.status === "dalam_perbaikan" && stats.activeStartedAt ? `${repairDays} hari` : "-"}</td>
 
                     <td>${actionButtons}</td>
                 </tr>
@@ -393,7 +370,7 @@ function openAddModal() {
     equipmentForm.reset();
 
     document.getElementById("equipmentId").value = "";
-    document.getElementById("equipmentKode").value = "";
+    document.getElementById("equipmentCode").value = "";
 
     const equipmentTypeInput =
         document.getElementById("equipmentType");
@@ -434,7 +411,7 @@ async function editEquipment(equipmentId) {
     document.getElementById("equipmentId").value =
         equipment.id;
 
-    document.getElementById("equipmentKode").value =
+    document.getElementById("equipmentCode").value =
         equipment.code || "";
 
     const equipmentTypeInput =
@@ -449,10 +426,10 @@ async function editEquipment(equipmentId) {
     document.getElementById("equipmentName").value =
         equipment.name || "";
 
-    document.getElementById("equipmentKategori").value =
+    document.getElementById("equipmentCategory").value =
         equipment.category || "";
 
-    document.getElementById("equipmentMerek").value =
+    document.getElementById("equipmentBrand").value =
         equipment.brand || "";
 
     document.getElementById("equipmentModel").value =
@@ -461,10 +438,10 @@ async function editEquipment(equipmentId) {
     document.getElementById("purchaseYear").value =
         equipment.purchase_year || "";
 
-    document.getElementById("labLokasi").value =
+    document.getElementById("labLocation").value =
         equipment.lab_location || "";
 
-    document.getElementById("equipmentKondisi").value =
+    document.getElementById("equipmentCondition").value =
         equipment.condition || "";
 
     document.getElementById("equipmentStatus").value =
@@ -511,10 +488,10 @@ async function saveEquipment(event) {
         document.getElementById("equipmentName").value.trim();
 
     const category =
-        document.getElementById("equipmentKategori").value.trim();
+        document.getElementById("equipmentCategory").value.trim();
 
     const brand =
-        document.getElementById("equipmentMerek").value.trim();
+        document.getElementById("equipmentBrand").value.trim();
 
     const model =
         document.getElementById("equipmentModel").value.trim();
@@ -523,10 +500,10 @@ async function saveEquipment(event) {
         document.getElementById("purchaseYear").value;
 
     const labLocation =
-        document.getElementById("labLokasi").value.trim();
+        document.getElementById("labLocation").value.trim();
 
     const condition =
-        document.getElementById("equipmentKondisi").value;
+        document.getElementById("equipmentCondition").value;
 
     const status =
         document.getElementById("equipmentStatus").value;
@@ -600,7 +577,7 @@ async function saveEquipment(event) {
             }
 
             showMessage(
-                "Data peralatan berhasil diperbarui. Kode inventaris tetap.",
+                "Equipment berhasil diperbarui. Kode inventaris tetap.",
                 "success"
             );
 
@@ -628,7 +605,7 @@ async function saveEquipment(event) {
             }
 
             showMessage(
-                `Peralatan berhasil ditambahkan dengan kode ${newEquipment.code}.`,
+                `Equipment berhasil ditambahkan dengan kode ${newEquipment.code}.`,
                 "success"
             );
         }
@@ -680,7 +657,7 @@ async function deleteEquipment(equipmentId) {
     // Barang yang sedang dalam perbaikan tidak boleh dihapus.
     if (equipment.status === "dalam_perbaikan") {
         showMessage(
-            "Peralatan sedang dalam perbaikan dan tidak boleh dihapus.",
+            "Equipment sedang dalam perbaikan dan tidak boleh dihapus.",
             "error"
         );
         return;

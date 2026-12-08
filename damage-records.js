@@ -108,7 +108,7 @@ async function initializeDamagePage() {
     );
 
     showMessage(
-        "Gagal memuat halaman damage laporan: " +
+        "Gagal memuat halaman damage records: " +
         (error.message || "Unknown error"),
         "error"
     );
@@ -197,8 +197,8 @@ function applyRolePermissions() {
         currentProfile?.role === "technician";
 
 
-    // Hanya Admin yang dapat menambahkan laporan kerusakan.
-    if (isAdmin) {
+    // Admin dan Technician boleh menambahkan damage record
+    if (isAdmin || isTechnician) {
 
         addDamageButton.style.display =
             "inline-flex";
@@ -226,7 +226,7 @@ async function loadEquipment() {
         error
     } = await client
         .from("equipment")
-        .select("id, code, name, item_type")
+        .select("id, code, name")
         .order(
             "name",
             {
@@ -261,36 +261,45 @@ async function loadEquipment() {
 
 function populateEquipmentSelect() {
 
-    const list = document.getElementById("equipmentOptions");
-    list.innerHTML = "";
+    const select =
+        document.getElementById(
+            "equipmentId"
+        );
 
-    allEquipment.forEach(equipment => {
-        const option = document.createElement("option");
-        option.value = `${equipment.code} - ${equipment.name}`;
-        list.appendChild(option);
-    });
+
+    select.innerHTML = `
+        <option value="">
+            Pilih Equipment
+        </option>
+    `;
+
+
+    allEquipment.forEach(
+        equipment => {
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+
+            option.value =
+                equipment.id;
+
+
+            option.textContent =
+                `${equipment.code} - ${equipment.name}`;
+
+
+            select.appendChild(
+                option
+            );
+
+        }
+    );
 
 }
 
-
-
-
-// Cari peralatan dan isi jenisnya secara otomatis.
-const equipmentSearchInput = document.getElementById("equipmentSearch");
-equipmentSearchInput.addEventListener("input", () => {
-    const selected = allEquipment.find(item =>
-        `${item.code} - ${item.name}`.toLowerCase() ===
-        equipmentSearchInput.value.trim().toLowerCase()
-    );
-
-    document.getElementById("equipmentId").value = selected?.id || "";
-    document.getElementById("equipmentTypeDisplay").value =
-        selected?.item_type || "";
-
-    if (!selected && equipmentSearchInput.value.trim()) {
-        document.getElementById("equipmentTypeDisplay").value = "";
-    }
-});
 
 // =========================================
 // LOAD DAMAGE RECORDS
@@ -304,7 +313,7 @@ async function loadDamageRecords() {
                 colspan="7"
                 class="table-loading"
             >
-                Memuat laporan kerusakan...
+                Loading damage records...
             </td>
         </tr>
     `;
@@ -334,7 +343,7 @@ async function loadDamageRecords() {
     if (error) {
 
         console.error(
-            "Damage laporan error:",
+            "Damage records error:",
             error
         );
 
@@ -345,7 +354,7 @@ async function loadDamageRecords() {
                     colspan="7"
                     class="table-loading error-text"
                 >
-                    Gagal mengambil laporan kerusakan.
+                    Gagal mengambil damage records.
                 </td>
             </tr>
         `;
@@ -370,14 +379,14 @@ async function loadDamageRecords() {
 // =========================================
 
 function renderDamageRecords(
-    laporan
+    records
 ) {
 
     recordCount.textContent =
-        `${laporan.length} laporan`;
+        `${records.length} records`;
 
 
-    if (laporan.length === 0) {
+    if (records.length === 0) {
 
         damageTableBody.innerHTML = `
             <tr>
@@ -409,7 +418,7 @@ function renderDamageRecords(
 
 
     damageTableBody.innerHTML =
-        laporan
+        records
             .map(
                 (item, index) => {
 
@@ -679,7 +688,12 @@ function applyFilters() {
 
 function openAddModal() {
 
-    if (currentProfile?.role !== "admin") {
+    if (
+        !["admin", "technician"]
+            .includes(
+                currentProfile?.role
+            )
+    ) {
 
         showMessage(
             "Kamu tidak memiliki izin.",
@@ -695,9 +709,7 @@ function openAddModal() {
 
 
     damageForm.reset();
-    equipmentSearchInput.value = "";
-    document.getElementById("equipmentId").value = "";
-    document.getElementById("equipmentTypeDisplay").value = "";
+
 
     document.getElementById(
         "damageId"
@@ -715,11 +727,11 @@ function openAddModal() {
     document.getElementById(
         "modalTitle"
     ).textContent =
-        "Tambah Laporan Kerusakan";
+        "Tambah Damage Record";
 
 
     saveDamageButton.textContent =
-        "Simpan Laporan Kerusakan";
+        "Simpan Damage Record";
 
 
     damageModal.classList.remove(
@@ -736,7 +748,7 @@ function openAddModal() {
 function editDamage(
     damageId
 ) {     showMessage(
-        "Laporan kerusakan tidak dapat diedit melalui halaman ini.",
+        "Damage Record tidak dapat diedit melalui halaman ini.",
         "error"
     );
 
@@ -753,7 +765,7 @@ function editDamage(
     if (!item) {
 
         showMessage(
-            "Laporan kerusakan tidak ditemukan.",
+            "Damage record tidak ditemukan.",
             "error"
         );
 
@@ -765,12 +777,10 @@ function editDamage(
         item.id;
 
 
-    document.getElementById("equipmentId").value = item.equipment_id;
-    const equipmentForEdit = allEquipment.find(e => e.id === item.equipment_id);
-    equipmentSearchInput.value = equipmentForEdit
-        ? `${equipmentForEdit.code} - ${equipmentForEdit.name}` : "";
-    document.getElementById("equipmentTypeDisplay").value =
-        equipmentForEdit?.item_type || "";
+    document.getElementById(
+        "equipmentId"
+    ).value =
+        item.equipment_id;
 
 
     document.getElementById(
@@ -812,7 +822,7 @@ function editDamage(
     document.getElementById(
         "modalTitle"
     ).textContent =
-        "Edit Laporan Kerusakan";
+        "Edit Damage Record";
 
 
     saveDamageButton.textContent =
@@ -852,11 +862,6 @@ window.viewDamage = viewDamage;
 async function saveDamage(event) {
 
     event.preventDefault();
-
-    if (currentProfile?.role !== "admin") {
-        showMessage("Hanya Admin yang dapat menambahkan laporan kerusakan.", "error");
-        return;
-    }
 
     const equipmentId =
         document.getElementById("equipmentId").value;
@@ -1009,7 +1014,7 @@ async function saveDamage(event) {
         saveDamageButton.textContent =
             editingDamageId
                 ? "Simpan Perubahan"
-                : "Simpan Laporan Kerusakan";
+                : "Simpan Damage Record";
 
     }
 
@@ -1023,7 +1028,7 @@ async function saveDamage(event) {
 async function deleteDamage(
     damageId
 ) {     showMessage(
-        "Laporan kerusakan tidak dapat dihapus.",
+        "Damage Record tidak dapat dihapus.",
         "error"
     );
 
@@ -1093,7 +1098,7 @@ async function deleteDamage(
 
 
     showMessage(
-        "Laporan kerusakan berhasil dihapus.",
+        "Damage record berhasil dihapus.",
         "success"
     );
 

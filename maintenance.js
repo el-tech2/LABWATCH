@@ -76,8 +76,6 @@ const durationPreview =
 
 const damageRecordSelect =
     document.getElementById("damageRecordId");
-const technicianNameInput =
-    document.getElementById("technicianNameInput");
 
 
 // =========================================
@@ -251,34 +249,29 @@ async function loadTechnicians() {
 // =========================================
 
 function populateTechnicianSelect() {
-    const list = document.getElementById("technicianOptions");
-    list.innerHTML = "";
+    const select = document.getElementById("technicianId");
+
+    select.innerHTML = `
+        <option value="">Pilih Technician</option>
+    `;
 
     allTechnicians.forEach(technician => {
         const option = document.createElement("option");
-        option.value = technician.full_name;
-        list.appendChild(option);
+
+        option.value = technician.id;
+        option.textContent = technician.full_name;
+
+        select.appendChild(option);
     });
 
     if (currentProfile?.role === "technician") {
-        technicianNameInput.value = currentProfile.full_name || "";
-        technicianNameInput.readOnly = true;
-        document.getElementById("technicianId").value = currentUser.id;
+        select.value = currentUser.id;
+        select.disabled = true;
     } else {
-        technicianNameInput.readOnly = false;
+        select.disabled = false;
     }
 }
 
-function resolveTechnicianId() {
-    const typedName = technicianNameInput.value.trim().toLowerCase();
-    const match = allTechnicians.find(person =>
-        (person.full_name || "").trim().toLowerCase() === typedName
-    );
-    document.getElementById("technicianId").value = match?.id || "";
-    return match?.id || "";
-}
-
-technicianNameInput.addEventListener("input", resolveTechnicianId);
 
 // =========================================
 // LOAD DAMAGE REPORTS
@@ -923,14 +916,12 @@ function openAddModal() {
     document.getElementById("equipmentId").disabled = false;
     document.getElementById("maintenanceType").disabled = false;
 
-    technicianNameInput.value = "";
-    document.getElementById("technicianId").value = "";
+    document.getElementById("technicianId").disabled =
+        currentProfile?.role === "technician";
+
     if (currentProfile?.role === "technician") {
-        technicianNameInput.value = currentProfile.full_name || "";
-        technicianNameInput.readOnly = true;
-        document.getElementById("technicianId").value = currentUser.id;
-    } else {
-        technicianNameInput.readOnly = false;
+        document.getElementById("technicianId").value =
+            currentUser.id;
     }
 
     updateDurationPreview();
@@ -998,7 +989,6 @@ if (item.technician_id !== currentUser.id) {
 
     document.getElementById("equipmentId").value =
         item.equipment_id || "";
-    damageRecordSelect.value = item.damage_record_id || "";
 
     document.getElementById("maintenanceDate").value =
         item.maintenance_date || "";
@@ -1006,11 +996,10 @@ if (item.technician_id !== currentUser.id) {
     document.getElementById("maintenanceType").value =
         item.maintenance_type || "";
 
-    const technicianForEdit = allTechnicians.find(person => person.id === item.technician_id);
-    technicianNameInput.value = technicianForEdit?.full_name || "";
     document.getElementById("technicianId").value =
-        isAdmin ? (item.technician_id || "") : currentUser.id;
-    technicianNameInput.readOnly = !isAdmin;
+        isAdmin
+            ? (item.technician_id || "")
+            : currentUser.id;
 
     document.getElementById("description").value =
         item.description || "";
@@ -1042,7 +1031,8 @@ if (item.technician_id !== currentUser.id) {
         Boolean(item.completed_at);
 
     // Teknisi tidak boleh mengganti identitasnya.
-    technicianNameInput.readOnly = !isAdmin;
+    document.getElementById("technicianId").disabled =
+        !isAdmin;
 
     document.getElementById("equipmentId").disabled = false;
     document.getElementById("maintenanceType").disabled = false;
@@ -1126,7 +1116,8 @@ async function saveMaintenance(event) {
     const maintenanceType =
         document.getElementById("maintenanceType").value;
 
-    const technicianId = resolveTechnicianId();
+    const technicianId =
+        document.getElementById("technicianId").value;
 
     const description =
         document.getElementById("description").value.trim();
@@ -1226,7 +1217,6 @@ async function saveMaintenance(event) {
 
     const maintenanceData = {
         equipment_id: equipmentId,
-        damage_record_id: damageRecordSelect.value || null,
         maintenance_date: maintenanceDate,
         maintenance_type: maintenanceType,
         technician_id: selectedTechnicianId,
