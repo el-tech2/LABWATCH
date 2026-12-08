@@ -153,7 +153,7 @@ async function loadMaintenanceHistory(equipmentId) {
         });
 
     if (error) {
-        console.error("Maintenance history error:", error);
+        console.error("Kesalahan memuat riwayat perbaikan:", error);
 
         maintenanceHistory = [];
 
@@ -189,7 +189,7 @@ async function loadMaintenanceHistory(equipmentId) {
 
         if (technicianError) {
             console.error(
-                "Technician history error:",
+                "Kesalahan memuat data teknisi:",
                 technicianError
             );
         } else {
@@ -363,7 +363,7 @@ const latestRecord = maintenanceHistory[0];
     if (totalCount === 0) {
         body.innerHTML = `
             <tr>
-                <td colspan="8" class="history-empty">
+                <td colspan="9" class="history-empty">
                     <strong>Belum ada riwayat maintenance</strong>
                     <span>
                         Riwayat servis equipment akan muncul di sini.
@@ -408,6 +408,12 @@ const latestRecord = maintenanceHistory[0];
                 </td>
 
                 <td>
+                    <span class="status-badge ${item.completed_at ? "status-active" : "status-repair"}">
+                        ${item.completed_at ? "Selesai" : "Dalam Proses"}
+                    </span>
+                </td>
+
+                <td>
                     ${escapeHtml(item.result || "-")}
                 </td>
             </tr>
@@ -426,7 +432,7 @@ function renderMaintenanceHistoryError(message) {
 
     body.innerHTML = `
         <tr>
-            <td colspan="8" class="history-empty">
+            <td colspan="9" class="history-empty">
                 <strong>Riwayat tidak dapat dimuat</strong>
                 <span>${escapeHtml(message)}</span>
             </td>
@@ -1009,7 +1015,7 @@ function getStatusClass(status) {
             return "active";
 
         case "dalam_perbaikan":
-            return "maintenance";
+            return "perbaikan";
 
         case "nonaktif":
             return "inactive";
