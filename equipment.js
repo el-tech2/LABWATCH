@@ -6,6 +6,7 @@ const client = window.supabaseClient;
 
 // GLOBAL VARIABLES
 let allEquipment = [];
+let maintenanceStats = {};
 let currentUser = null;
 let currentProfile = null;
 let editingEquipmentId = null;
@@ -117,8 +118,8 @@ function applyRolePermissions() {
 async function loadEquipment() {
     equipmentTableBody.innerHTML = `
         <tr>
-            <td colspan="9" class="table-loading">
-                Loading equipment...
+            <td colspan="11" class="table-loading">
+                Memuat data peralatan...
             </td>
         </tr>
     `;
@@ -133,8 +134,8 @@ async function loadEquipment() {
 
         equipmentTableBody.innerHTML = `
             <tr>
-                <td colspan="9" class="table-loading error-text">
-                    Gagal mengambil data equipment.
+                <td colspan="11" class="table-loading error-text">
+                    Gagal mengambil data peralatan.
                 </td>
             </tr>
         `;
@@ -143,6 +144,27 @@ async function loadEquipment() {
     }
 
     allEquipment = data || [];
+
+    const { data: maintenanceRows, error: maintenanceError } = await client
+        .from("maintenance_records")
+        .select("equipment_id, started_at, completed_at");
+
+    maintenanceStats = {};
+    if (maintenanceError) {
+        console.error("Gagal memuat ringkasan servis:", maintenanceError);
+    } else {
+        (maintenanceRows || []).forEach(record => {
+            if (!maintenanceStats[record.equipment_id]) {
+                maintenanceStats[record.equipment_id] = { count: 0, activeStartedAt: null };
+            }
+            if (record.completed_at) {
+                maintenanceStats[record.equipment_id].count += 1;
+            } else if (record.started_at) {
+                maintenanceStats[record.equipment_id].activeStartedAt = record.started_at;
+            }
+        });
+    }
+
     renderEquipment(allEquipment);
 }
 
@@ -152,12 +174,12 @@ async function loadEquipment() {
 
 function renderEquipment(equipmentList) {
     equipmentCount.textContent =
-        `${equipmentList.length} equipment`;
+        `${equipmentList.length} peralatan`;
 
     if (equipmentList.length === 0) {
         equipmentTableBody.innerHTML = `
             <tr>
-                <td colspan="9" class="table-empty">
+                <td colspan="11" class="table-empty">
                     <div>
                         <strong>Tidak ada equipment</strong>
                         <span>Belum ada data yang sesuai dengan filter.</span>
@@ -195,19 +217,17 @@ function renderEquipment(equipmentList) {
                                     ✎
                                 </button>
 
-                                <button
-                                    type="button"
-                                    class="action-button delete"
-                                    onclick="deleteEquipment('${item.id}')"
-                                    title="Hapus"
-                                >
-                                    🗑
-                                </button>
+
                             `
                             : ""
                     }
                 </div>
             `;
+
+            const stats = maintenanceStats[item.id] || { count: 0, activeStartedAt: null };
+            const repairDays = stats.activeStartedAt
+                ? Math.max(1, Math.ceil((Date.now() - new Date(stats.activeStartedAt).getTime()) / 86400000))
+                : 0;
 
             return `
                 <tr>
@@ -251,6 +271,9 @@ function renderEquipment(equipmentList) {
                             ${formatStatus(item.status)}
                         </span>
                     </td>
+
+                    <td>${stats.count} kali</td>
+                    <td>${item.status === "dalam_perbaikan" && stats.activeStartedAt ? `${repairDays} hari` : "-"}</td>
 
                     <td>${actionButtons}</td>
                 </tr>
@@ -577,7 +600,7 @@ async function saveEquipment(event) {
             }
 
             showMessage(
-                "Equipment berhasil diperbarui. Kode inventaris tetap.",
+                "Data peralatan berhasil diperbarui. Kode inventaris tetap.",
                 "success"
             );
 
@@ -605,7 +628,7 @@ async function saveEquipment(event) {
             }
 
             showMessage(
-                `Equipment berhasil ditambahkan dengan kode ${newEquipment.code}.`,
+                `Peralatan berhasil ditambahkan dengan kode ${newEquipment.code}.`,
                 "success"
             );
         }
@@ -657,7 +680,7 @@ async function deleteEquipment(equipmentId) {
     // Barang yang sedang dalam perbaikan tidak boleh dihapus.
     if (equipment.status === "dalam_perbaikan") {
         showMessage(
-            "Equipment sedang dalam perbaikan dan tidak boleh dihapus.",
+            "Peralatan sedang dalam perbaikan dan tidak boleh dihapus.",
             "error"
         );
         return;
