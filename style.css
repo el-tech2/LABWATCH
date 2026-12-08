@@ -4516,3 +4516,180 @@ body {
     }
 
 }
+
+
+/* =========================================
+   PENYEMPURNAAN FORMULIR DAN TABEL LABWATCH
+========================================= */
+.form-group input,
+.form-group select,
+.form-group textarea,
+.search-box input {
+    width: 100%;
+    min-width: 0;
+    font: inherit;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--dark);
+    padding: 11px 13px;
+    min-height: 42px;
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus,
+.search-box input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .10);
+}
+
+.form-group input:disabled,
+.form-group input[readonly] {
+    background: #f1f5f9;
+    color: #475569;
+    cursor: not-allowed;
+}
+
+.form-group small {
+    display: block;
+    margin-top: 6px;
+    color: var(--text-light);
+    line-height: 1.45;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 10px;
+}
+
+.table-wrapper table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+.table-wrapper th {
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .35px;
+    white-space: nowrap;
+}
+
+.table-wrapper th,
+.table-wrapper td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.table-wrapper tbody tr:hover {
+    background: #f8fafc;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0 12px;
+}
+
+.search-box input {
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+    min-height: 42px;
+    background: transparent;
+}
+
+.search-box input:focus {
+    border: 0;
+    box-shadow: none;
+}
+
+#equipmentTypeDisplay {
+    background: #eef2f7;
+    color: #475569;
+    cursor: not-allowed;
+}
+
+#equipmentSearch,
+#technicianNameInput {
+    width: 100%;
+}
+
+.status-active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-repair {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+@media (max-width: 900px) {
+    .main-content {
+        padding: 22px 18px;
+    }
+
+    .equipment-toolbar,
+    .filter-card {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .equipment-toolbar .search-box,
+    .filter-card .search-box {
+        flex: 1 1 100%;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 560px) {
+    .main-content {
+        padding: 16px 12px;
+    }
+
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .content-card,
+    .dashboard-card {
+        padding: 15px;
+    }
+
+    .modal-content {
+        width: calc(100% - 20px);
+        max-height: 92vh;
+        overflow-y: auto;
+        margin: 10px auto;
+    }
+
+    .table-wrapper th,
+    .table-wrapper td {
+        padding: 10px;
+    }
+}
