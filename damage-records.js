@@ -314,7 +314,7 @@ async function loadDamageRecords() {
         data,
         error
     } = await client
-        .from("damage_laporan")
+        .from("damage_records")
         .select(`
             *,
             equipment (
@@ -545,7 +545,7 @@ async function takeDamageReport(damageId) {
     try {
 
         const { data, error } = await client
-            .from("damage_laporan")
+            .from("damage_records")
             .update({
                 assigned_to: currentUser.id,
                 assigned_at: new Date().toISOString(),
@@ -924,7 +924,7 @@ async function saveDamage(event) {
             // Status dan tindakan tidak diubah.
 
             ({ error } = await client
-                .from("damage_laporan")
+                .from("damage_records")
                 .update(damageData)
                 .eq("id", editingDamageId));
 
@@ -935,7 +935,7 @@ async function saveDamage(event) {
             // Laporan baru otomatis berstatus Dilaporkan.
 
             ({ error } = await client
-                .from("damage_laporan")
+                .from("damage_records")
                 .insert({
 
                     ...damageData,
@@ -1069,7 +1069,7 @@ async function deleteDamage(
     const {
         error
     } = await client
-        .from("damage_laporan")
+        .from("damage_records")
         .delete()
         .eq(
             "id",
