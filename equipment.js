@@ -19,13 +19,13 @@ const categoryFilter = document.getElementById("categoryFilter");
 const conditionFilter = document.getElementById("conditionFilter");
 const statusFilter = document.getElementById("statusFilter");
 const resetFilterButton = document.getElementById("resetFilterButton");
-const addEquipmentButton = document.getElementById("addEquipmentButton");
+const addEquipmentButton = document.getElementById("addPeralatanButton");
 const equipmentModal = document.getElementById("equipmentModal");
 const equipmentForm = document.getElementById("equipmentForm");
 const modalTitle = document.getElementById("modalTitle");
 const closeModalButton = document.getElementById("closeModalButton");
 const cancelModalButton = document.getElementById("cancelModalButton");
-const saveEquipmentButton = document.getElementById("saveEquipmentButton");
+const saveEquipmentButton = document.getElementById("savePeralatanButton");
 const pageMessage = document.getElementById("pageMessage");
 
 // =========================================
@@ -393,7 +393,7 @@ function openAddModal() {
     equipmentForm.reset();
 
     document.getElementById("equipmentId").value = "";
-    document.getElementById("equipmentCode").value = "";
+    document.getElementById("equipmentKode").value = "";
 
     const equipmentTypeInput =
         document.getElementById("equipmentType");
@@ -434,7 +434,7 @@ async function editEquipment(equipmentId) {
     document.getElementById("equipmentId").value =
         equipment.id;
 
-    document.getElementById("equipmentCode").value =
+    document.getElementById("equipmentKode").value =
         equipment.code || "";
 
     const equipmentTypeInput =
@@ -449,10 +449,10 @@ async function editEquipment(equipmentId) {
     document.getElementById("equipmentName").value =
         equipment.name || "";
 
-    document.getElementById("equipmentCategory").value =
+    document.getElementById("equipmentKategori").value =
         equipment.category || "";
 
-    document.getElementById("equipmentBrand").value =
+    document.getElementById("equipmentMerek").value =
         equipment.brand || "";
 
     document.getElementById("equipmentModel").value =
@@ -461,10 +461,10 @@ async function editEquipment(equipmentId) {
     document.getElementById("purchaseYear").value =
         equipment.purchase_year || "";
 
-    document.getElementById("labLocation").value =
+    document.getElementById("labLokasi").value =
         equipment.lab_location || "";
 
-    document.getElementById("equipmentCondition").value =
+    document.getElementById("equipmentKondisi").value =
         equipment.condition || "";
 
     document.getElementById("equipmentStatus").value =
@@ -511,10 +511,10 @@ async function saveEquipment(event) {
         document.getElementById("equipmentName").value.trim();
 
     const category =
-        document.getElementById("equipmentCategory").value.trim();
+        document.getElementById("equipmentKategori").value.trim();
 
     const brand =
-        document.getElementById("equipmentBrand").value.trim();
+        document.getElementById("equipmentMerek").value.trim();
 
     const model =
         document.getElementById("equipmentModel").value.trim();
@@ -523,10 +523,10 @@ async function saveEquipment(event) {
         document.getElementById("purchaseYear").value;
 
     const labLocation =
-        document.getElementById("labLocation").value.trim();
+        document.getElementById("labLokasi").value.trim();
 
     const condition =
-        document.getElementById("equipmentCondition").value;
+        document.getElementById("equipmentKondisi").value;
 
     const status =
         document.getElementById("equipmentStatus").value;
