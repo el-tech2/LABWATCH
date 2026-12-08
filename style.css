@@ -4817,3 +4817,277 @@ body {
         min-width: 760px;
     }
 }
+
+
+
+/* =========================================
+   DROPDOWN PENCARIAN PERALATAN
+   DAMAGE RECORDS
+========================================= */
+
+.equipment-select-group {
+    min-width: 0;
+}
+
+.equipment-select-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.equipment-search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.equipment-search-box input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 42px 12px 42px;
+    border: 1px solid #dbe2ea;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #243247;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.equipment-search-box input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+.equipment-search-icon {
+    position: absolute;
+    left: 14px;
+    color: #64748b;
+    font-size: 20px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.clear-equipment-search {
+    position: absolute;
+    right: 10px;
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #64748b;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.clear-equipment-search:hover {
+    background: #f1f5f9;
+    color: #dc2626;
+}
+
+
+/* DAFTAR HASIL PENCARIAN */
+
+.equipment-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    width: 100%;
+    max-height: 230px;
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid #dbe2ea;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    z-index: 10000;
+    padding: 5px;
+}
+
+.equipment-dropdown.hidden {
+    display: none;
+}
+
+.equipment-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 11px 12px;
+    border: none;
+    border-radius: 7px;
+    background: #ffffff;
+    text-align: left;
+    cursor: pointer;
+}
+
+.equipment-option:hover {
+    background: #eff6ff;
+}
+
+.equipment-option-code {
+    flex-shrink: 0;
+    min-width: 70px;
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.equipment-option-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.equipment-option-info strong {
+    color: #1e293b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.equipment-option-info small {
+    color: #64748b;
+    font-size: 11px;
+}
+
+.equipment-dropdown-empty {
+    padding: 16px;
+    color: #64748b;
+    font-size: 13px;
+    text-align: center;
+}
+
+
+/* =========================================
+   PERAPIAN MODAL LAPORAN KERUSAKAN
+========================================= */
+
+#damageModal .modal {
+    width: min(760px, calc(100% - 32px));
+    max-height: 90vh;
+    overflow-y: auto;
+    margin: 24px auto;
+    border-radius: 16px;
+    box-sizing: border-box;
+}
+
+#damageModal .modal-header {
+    padding: 24px 28px;
+    gap: 16px;
+}
+
+#damageModal #damageForm {
+    padding: 24px 28px 28px;
+}
+
+#damageModal .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 20px;
+    align-items: start;
+}
+
+#damageModal .form-group {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+#damageModal .form-group label {
+    margin: 0;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#damageModal .form-group input,
+#damageModal .form-group select,
+#damageModal .form-group textarea {
+    width: 100%;
+    min-height: 46px;
+    box-sizing: border-box;
+    padding: 11px 13px;
+    border: 1px solid #dbe2ea;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #243247;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+#damageModal .form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+#damageModal .form-group input:focus,
+#damageModal .form-group select:focus,
+#damageModal .form-group textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+#damageModal #equipmentTypeDisplay {
+    background: #eef2f7;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+#damageModal .form-group.full {
+    grid-column: 1 / -1;
+}
+
+#damageModal .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px solid #e8edf3;
+}
+
+#damageModal .modal-footer button {
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 9px;
+}
+
+
+/* RESPONSIF */
+
+@media (max-width: 650px) {
+
+    #damageModal .modal {
+        width: calc(100% - 20px);
+        max-height: 94vh;
+        margin: 10px auto;
+    }
+
+    #damageModal .modal-header {
+        padding: 20px;
+    }
+
+    #damageModal #damageForm {
+        padding: 20px;
+    }
+
+    #damageModal .form-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    #damageModal .form-group.full {
+        grid-column: auto;
+    }
+
+    #damageModal .modal-footer {
+        flex-direction: column-reverse;
+    }
+
+    #damageModal .modal-footer button {
+        width: 100%;
+    }
+}
