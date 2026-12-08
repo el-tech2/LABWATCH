@@ -76,6 +76,10 @@ const durationPreview =
 
 const damageRecordSelect =
     document.getElementById("damageRecordId");
+const damageRecordSearch =
+    document.getElementById("damageRecordSearch");
+const damageRecordOptions =
+    document.getElementById("damageRecordOptions");
 const technicianNameInput =
     document.getElementById("technicianNameInput");
 
@@ -285,103 +289,133 @@ technicianNameInput.addEventListener("input", resolveTechnicianId);
 // =========================================
 
 async function loadDamageRecords() {
-    let query = client
-        .from("damage_records")
-        .select("id, equipment_id, damage_type, status, assigned_to")
-        .eq("status", "diproses");
+    try {
+        let query = client
+            .from("damage_records")
+            .select("id, equipment_id, damage_type, status, assigned_to")
+            .eq("status", "diproses");
 
-    // Technician hanya melihat laporan
-    // yang menjadi tanggung jawabnya.
-    if (currentProfile?.role === "technician") {
-        query = query.eq(
-            "assigned_to",
-            currentUser.id
+        // Teknisi hanya melihat laporan yang ditugaskan kepadanya.
+        if (currentProfile?.role === "technician") {
+            query = query.eq("assigned_to", currentUser.id);
+        }
+
+        const { data, error } = await query;
+        if (error) throw error;
+
+        let reports = data || [];
+
+        // Sembunyikan laporan yang sudah dipakai pada record pemeliharaan lain.
+        // Saat mengedit, laporan milik record yang sedang diedit tetap tersedia.
+        const { data: linkedRows, error: linkedError } = await client
+            .from("maintenance_records")
+            .select("id, damage_record_id")
+            .not("damage_record_id", "is", null);
+        if (linkedError) throw linkedError;
+
+        const usedDamageIds = new Set(
+            (linkedRows || [])
+                .filter(row => String(row.id) !== String(editingMaintenanceId))
+                .map(row => String(row.damage_record_id))
         );
-    }
 
-    const { data, error } = await query;
+        reports = reports.filter(row => !usedDamageIds.has(String(row.id)));
 
-    if (error) {
+        const equipmentIds = [...new Set(reports.map(row => row.equipment_id).filter(Boolean))];
+        if (equipmentIds.length) {
+            const { data: equipmentRows, error: equipmentError } = await client
+                .from("equipment")
+                .select("id, code, name")
+                .in("id", equipmentIds);
+            if (equipmentError) throw equipmentError;
+
+            const equipmentMap = new Map((equipmentRows || []).map(row => [String(row.id), row]));
+            reports = reports.map(row => ({
+                ...row,
+                equipment: equipmentMap.get(String(row.equipment_id)) || null
+            }));
+        }
+
+        allDamageRecords = reports;
+        populateDamageRecordSelect();
+    } catch (error) {
         console.error("Gagal memuat pilihan laporan kerusakan:", error);
         allDamageRecords = [];
         populateDamageRecordSelect();
-        return;
+        showMessage("Pilihan laporan kerusakan gagal dimuat.", "error");
     }
-
-    allDamageRecords = data || [];
-
-    const equipmentIds = [...new Set(allDamageRecords.map(row => row.equipment_id).filter(Boolean))];
-    if (equipmentIds.length) {
-        const { data: equipmentRows, error: equipmentError } = await client
-            .from("equipment")
-            .select("id, code, name")
-            .in("id", equipmentIds);
-
-        if (equipmentError) {
-            console.error("Gagal memuat peralatan untuk laporan:", equipmentError);
-        } else {
-            const equipmentMap = new Map((equipmentRows || []).map(row => [row.id, row]));
-            allDamageRecords = allDamageRecords.map(row => ({
-                ...row,
-                equipment: equipmentMap.get(row.equipment_id) || null
-            }));
-        }
-    }
-
-    populateDamageRecordSelect();
 }
 
-
 // =========================================
-// DAMAGE REPORT CHANGE EVENT
+// LAPORAN KERUSAKAN: PENCARIAN DROPDOWN
 // =========================================
 
-damageRecordSelect.addEventListener("change", () => {
-    const damageId = damageRecordSelect.value;
+function getDamageRecordLabel(item) {
+    const code = item.equipment?.code || "Peralatan";
+    const damage = item.damage_type || "Jenis kerusakan tidak disebutkan";
+    return `${code} - ${damage}`;
+}
 
-    if (!damageId) {
+function syncDamageRecordFromSearch() {
+    const typed = damageRecordSearch.value.trim().toLocaleLowerCase("id-ID");
+    if (!typed) {
+        damageRecordSelect.value = "";
         document.getElementById("equipmentId").disabled = false;
         return;
     }
 
-    const selectedReport = allDamageRecords.find(
-        item => item.id === damageId
+    const selected = allDamageRecords.find(item =>
+        getDamageRecordLabel(item).toLocaleLowerCase("id-ID") === typed
     );
 
-    if (!selectedReport) return;
+    if (!selected) {
+        damageRecordSelect.value = "";
+        return;
+    }
 
-    const equipmentSelect =
-        document.getElementById("equipmentId");
-
-    equipmentSelect.value =
-        selectedReport.equipment_id;
-
-    // Equipment mengikuti laporan yang dipilih.
+    damageRecordSelect.value = String(selected.id);
+    const equipmentSelect = document.getElementById("equipmentId");
+    equipmentSelect.value = String(selected.equipment_id || "");
     equipmentSelect.disabled = true;
-});
+}
 
-
-// =========================================
-// DAMAGE REPORT SELECT
-// =========================================
+damageRecordSearch.addEventListener("input", syncDamageRecordFromSearch);
+damageRecordSearch.addEventListener("change", syncDamageRecordFromSearch);
 
 function populateDamageRecordSelect() {
-    damageRecordSelect.innerHTML = `
-        <option value="">
-            Tidak terkait laporan kerusakan
-        </option>
-    `;
+    damageRecordSelect.innerHTML = '<option value="">Tidak terkait laporan kerusakan</option>';
+    damageRecordOptions.innerHTML = "";
 
     allDamageRecords.forEach(item => {
+        const label = getDamageRecordLabel(item);
         const option = document.createElement("option");
-
-        option.value = item.id;
-
-        option.textContent =
-            `${item.equipment?.code || "-"} - ${item.damage_type}`;
-
+        option.value = String(item.id);
+        option.textContent = label;
         damageRecordSelect.appendChild(option);
+
+        const suggestion = document.createElement("option");
+        suggestion.value = label;
+        damageRecordOptions.appendChild(suggestion);
     });
+
+    // Pertahankan pilihan ketika form sedang mengedit data.
+    const selected = allDamageRecords.find(item =>
+        String(item.id) === String(damageRecordSelect.value)
+    );
+    if (selected) damageRecordSearch.value = getDamageRecordLabel(selected);
+}
+
+function setDamageRecordSelection(damageId) {
+    const selected = allDamageRecords.find(item => String(item.id) === String(damageId));
+    damageRecordSelect.value = selected ? String(selected.id) : "";
+    damageRecordSearch.value = selected ? getDamageRecordLabel(selected) : "";
+    const equipmentSelect = document.getElementById("equipmentId");
+    if (selected) {
+        equipmentSelect.value = String(selected.equipment_id || "");
+        equipmentSelect.disabled = true;
+    } else {
+        equipmentSelect.disabled = false;
+    }
 }
 
 
@@ -913,7 +947,7 @@ function updateDurationPreview() {
 // OPEN ADD MODAL
 // =========================================
 
-function openAddModal() {
+async function openAddModal() {
     if (currentProfile?.role !== "technician") {
     showMessage(
         "Hanya Technician yang dapat menambahkan maintenance.",
@@ -929,6 +963,8 @@ function openAddModal() {
     maintenanceForm.reset();
 
     damageRecordSelect.value = "";
+    damageRecordSearch.value = "";
+    await loadDamageRecords();
 
     document.getElementById("equipmentId").disabled = false;
 
@@ -973,7 +1009,7 @@ function openAddModal() {
 // =========================================
 
 
-function editMaintenance(maintenanceId) {
+async function editMaintenance(maintenanceId) {
    if (currentProfile?.role !== "technician") {
     showMessage(
         "Admin hanya dapat melihat detail maintenance.",
@@ -1025,7 +1061,8 @@ if (item.technician_id !== currentUser.id) {
 
     document.getElementById("equipmentId").value =
         item.equipment_id || "";
-    damageRecordSelect.value = item.damage_record_id || "";
+    await loadDamageRecords();
+    setDamageRecordSelection(item.damage_record_id || "");
 
     document.getElementById("maintenanceDate").value =
         item.maintenance_date || "";
@@ -1307,6 +1344,7 @@ async function saveMaintenance(event) {
         closeModal();
 
         await loadMaintenance();
+        await loadDamageRecords();
 
         applyFilters();
 
@@ -1392,6 +1430,8 @@ function closeModal() {
     maintenanceModal.classList.add("hidden");
 
     maintenanceForm.reset();
+    damageRecordSearch.value = "";
+    damageRecordSelect.value = "";
 
     editingMaintenanceId = null;
 

@@ -219,10 +219,16 @@
                             Laporan Kerusakan
                         </label>
 
-                        <select id="damageRecordId">
-                            <option value="">
-                                Tidak terkait laporan kerusakan
-                            </option>
+                        <input
+                            type="text"
+                            id="damageRecordSearch"
+                            list="damageRecordOptions"
+                            placeholder="Cari kode peralatan atau jenis kerusakan..."
+                            autocomplete="off"
+                        >
+                        <datalist id="damageRecordOptions"></datalist>
+                        <select id="damageRecordId" class="visually-hidden-select" aria-hidden="true" tabindex="-1">
+                            <option value="">Tidak terkait laporan kerusakan</option>
                         </select>
 
                         <small>
