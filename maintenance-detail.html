@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Maintenance Detail - LABWATCH</title>
+    <title>Detail Pemeliharaan - LABWATCH</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -25,37 +25,37 @@
 
         <div class="sidebar-section">
 
-            <span class="sidebar-title">MAIN MENU</span>
+            <span class="sidebar-title">MENU UTAMA</span>
 
             <a href="dashboard.html" class="nav-item">
                 <span>▦</span>
-                Dashboard
+                Dasbor
             </a>
 
             <a href="equipment.html" class="nav-item">
                 <span>▣</span>
-                Equipment
+                Peralatan
             </a>
 
             <a href="damage.html" class="nav-item">
                 <span>⚠</span>
-                Damage Records
+                Laporan Kerusakan
             </a>
 
             <a href="maintenance.html" class="nav-item active">
                 <span>⚙</span>
-                Maintenance
+                Pemeliharaan
             </a>
 
         </div>
 
         <div class="sidebar-section">
 
-            <span class="sidebar-title">SYSTEM</span>
+            <span class="sidebar-title">SISTEM</span>
 
             <a href="profile.html" class="nav-item">
                 <span>👤</span>
-                Profile
+                Profil
             </a>
 
         </div>
@@ -64,7 +64,7 @@
 
             <button id="logoutButton" class="logout-button">
                 <span>↪</span>
-                Logout
+                Keluar
             </button>
 
         </div>
@@ -80,10 +80,10 @@
 
             <div>
                 <div class="topbar-label">
-                    LABORATORY MANAGEMENT
+                    MANAJEMEN LABORATORIUM
                 </div>
 
-                <h1>Maintenance Detail</h1>
+                <h1>Detail Pemeliharaan</h1>
             </div>
 
             <div class="user-info">
@@ -93,8 +93,8 @@
                 </div>
 
                 <div>
-                    <strong id="userName">Loading...</strong>
-                    <small id="userRole">Loading...</small>
+                    <strong id="userName">Memuat...</strong>
+                    <small id="userRole">Memuat...</small>
                 </div>
 
             </div>
@@ -102,11 +102,11 @@
         </header>
 
 
-        <!-- BACK BUTTON -->
+        <!-- KEMBALI BUTTON -->
         <div class="maintenance-detail-back">
 
             <a href="maintenance.html">
-                ← Kembali ke Maintenance
+                ← Kembali ke Pemeliharaan
             </a>
 
         </div>
@@ -114,7 +114,7 @@
 
         <!-- LOADING -->
         <div id="detailLoading" class="detail-loading">
-            Memuat detail maintenance...
+            Memuat detail pemeliharaan...
         </div>
 
 
@@ -133,7 +133,7 @@
 
                 <div>
                     <span class="detail-label">
-                        MAINTENANCE RECORD
+                        RIWAYAT PEMELIHARAAN
                     </span>
 
                     <h2 id="detailEquipmentCode">-</h2>
@@ -157,10 +157,10 @@
                 <div class="detail-section-header">
 
                     <div>
-                        <h3>Informasi Maintenance</h3>
+                        <h3>Informasi Pemeliharaan</h3>
 
                         <p>
-                            Informasi utama kegiatan maintenance equipment
+                            Informasi utama kegiatan pemeliharaan peralatan
                         </p>
                     </div>
 
@@ -170,17 +170,17 @@
                 <div class="maintenance-detail-grid">
 
                     <div class="detail-info-item">
-                        <span>Tanggal Maintenance</span>
+                        <span>Tanggal Pemeliharaan</span>
                         <strong id="detailDate">-</strong>
                     </div>
 
                     <div class="detail-info-item">
-                        <span>Jenis Maintenance</span>
+                        <span>Jenis Pemeliharaan</span>
                         <strong id="detailType">-</strong>
                     </div>
 
                     <div class="detail-info-item">
-                        <span>Equipment</span>
+                        <span>Peralatan</span>
                         <strong id="detailEquipment">-</strong>
                     </div>
 
@@ -203,7 +203,7 @@
                         <h3>Waktu Pelaksanaan</h3>
 
                         <p>
-                            Informasi waktu mulai dan penyelesaian maintenance
+                            Informasi waktu mulai dan penyelesaian pemeliharaan
                         </p>
                     </div>
 
@@ -228,7 +228,7 @@
                     </div>
 
                     <div class="detail-info-item">
-                        <span>Maintenance Berikutnya</span>
+                        <span>Pemeliharaan Berikutnya</span>
                         <strong id="detailNextDate">-</strong>
                     </div>
 
@@ -242,7 +242,7 @@
 
                 <div class="detail-section-header">
                     <div>
-                        <h3>Deskripsi Maintenance</h3>
+                        <h3>Deskripsi Pemeliharaan</h3>
                         <p>Catatan kegiatan yang dilakukan</p>
                     </div>
                 </div>
@@ -260,8 +260,8 @@
 
                 <div class="detail-section-header">
                     <div>
-                        <h3>Hasil Maintenance</h3>
-                        <p>Hasil dan kondisi equipment setelah servis</p>
+                        <h3>Hasil Pemeliharaan</h3>
+                        <p>Hasil dan kondisi peralatan setelah servis</p>
                     </div>
                 </div>
 
@@ -272,7 +272,7 @@
 
                 <div class="detail-condition">
 
-                    <span>Kondisi Equipment Setelah Maintenance</span>
+                    <span>Kondisi Peralatan Setelah Pemeliharaan</span>
 
                     <strong id="detailCondition">-</strong>
 

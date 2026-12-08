@@ -44,7 +44,7 @@ async function loadProfile(userId) {
         .single();
 
     if (error) {
-        console.error("Profile error:", error);
+        console.error("Kesalahan profil:", error);
         return;
     }
 
@@ -56,7 +56,7 @@ async function loadProfile(userId) {
     document.getElementById("userRole").textContent =
         data.role === "admin"
             ? "Administrator"
-            : "Technician";
+            : "Teknisi";
 
     const initials = data.full_name
         .split(" ")
@@ -84,7 +84,7 @@ async function loadEquipment() {
         });
 
     if (error) {
-        console.error("Equipment error:", error);
+        console.error("Kesalahan peralatan:", error);
         return;
     }
 

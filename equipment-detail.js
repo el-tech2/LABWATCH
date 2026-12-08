@@ -89,13 +89,13 @@ async function loadProfile() {
         .single();
 
     if (error) {
-        console.error("Profile error:", error);
+        console.error("Kesalahan profil:", error);
         throw error;
     }
 
     currentProfile = data;
 
-    const fullName = data.full_name || "User";
+    const fullName = data.full_name || "Pengguna";
 
     document.getElementById("userName").textContent =
         fullName;
@@ -103,7 +103,7 @@ async function loadProfile() {
     document.getElementById("userRole").textContent =
         data.role === "admin"
             ? "Administrator"
-            : "Technician";
+            : "Teknisi";
 
     const initials = fullName
         .split(" ")
@@ -202,7 +202,7 @@ async function loadMaintenanceHistory(equipmentId) {
         }
     }
 
-    // Combine maintenance records with technician names
+    // Combine catatan pemeliharaans with technician names
     maintenanceHistory = records.map(item => ({
         ...item,
         technician_name:
@@ -753,7 +753,7 @@ function calculateHealthScore(equipment) {
     score -= maintenancePenalty;
 
     breakdown.push({
-        label: "Maintenance",
+        label: "Pemeliharaan",
         value: maintenancePenalty,
         description: maintenanceDescription
     });

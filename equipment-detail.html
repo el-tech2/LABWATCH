@@ -1,5 +1,5 @@
 
-<!DOCJENIS html>
+<!DOCTYPE html>
 <html lang="id">
 
 <head>
@@ -148,37 +148,37 @@
 
         <div class="sidebar-section">
 
-            <span class="sidebar-title">MAIN MENU</span>
+            <span class="sidebar-title">MENU UTAMA</span>
 
             <a href="dashboard.html" class="nav-item">
                 <span>▦</span>
-                Dashboard
+                Dasbor
             </a>
 
             <a href="equipment.html" class="nav-item active">
                 <span>▣</span>
-                Equipment
+                Peralatan
             </a>
 
             <a href="damage.html" class="nav-item">
                 <span>⚠</span>
-                Damage Records
+                Laporan Kerusakan
             </a>
 
             <a href="maintenance.html" class="nav-item">
                 <span>⚙</span>
-                Maintenance
+                Pemeliharaan
             </a>
 
         </div>
 
         <div class="sidebar-section">
 
-            <span class="sidebar-title">SYSTEM</span>
+            <span class="sidebar-title">SISTEM</span>
 
             <a href="profile.html" class="nav-item">
                 <span>👤</span>
-                Profile
+                Profil
             </a>
 
         </div>
@@ -187,7 +187,7 @@
 
             <button id="logoutButton" class="logout-button">
                 <span>↪</span>
-                Logout
+                Keluar
             </button>
 
         </div>
@@ -205,7 +205,7 @@
 
             <div>
                 <p class="topbar-label">
-                    LABORATORY MANAGEMENT
+                    MANAJEMEN LABORATORIUM
                 </p>
 
                 <h1>Detail Peralatan</h1>
@@ -218,8 +218,8 @@
                 </div>
 
                 <div>
-                    <strong id="userName">Loading...</strong>
-                    <small id="userRole">Loading...</small>
+                    <strong id="userName">Memuat...</strong>
+                    <small id="userRole">Memuat...</small>
                 </div>
 
             </div>
@@ -227,11 +227,11 @@
         </header>
 
 
-        <!-- BACK BUTTON -->
+        <!-- KEMBALI BUTTON -->
 
         <div class="detail-back">
             <a href="equipment.html">
-                ← Kembali ke Equipment
+                ← Kembali ke Peralatan
             </a>
         </div>
 
@@ -239,7 +239,7 @@
         <!-- LOADING -->
 
         <div id="detailLoading" class="detail-loading">
-            Memuat data equipment...
+            Memuat data peralatan...
         </div>
 
 
@@ -247,7 +247,7 @@
 
         <div id="detailContent" class="hidden">
 
-            <!-- EQUIPMENT HEADER -->
+            <!-- PERALATAN HEADER -->
 
             <section class="equipment-detail-header">
 
@@ -278,10 +278,10 @@
 
                     <div>
                         <span class="page-label">
-                            EQUIPMENT HEALTH
+                            KESEHATAN PERALATAN
                         </span>
 
-                        <h2>Health Score</h2>
+                        <h2>Skor Kondisi</h2>
                     </div>
 
                 </div>
@@ -301,11 +301,11 @@
 
                         </div>
 
-                        <h3>Health Score</h3>
+                        <h3>Skor Kondisi</h3>
 
                         <p>
-                            Nilai kesehatan equipment berdasarkan kondisi,
-                            usia, status, dan maintenance.
+                            Nilai kesehatan peralatan berdasarkan kondisi,
+                            usia, status, dan pemeliharaan.
                         </p>
 
                     </div>
@@ -335,7 +335,7 @@
                     <div class="recommendation-card">
 
                         <span class="card-small-label">
-                            MAINTENANCE RECOMMENDATION
+                            REKOMENDASI PEMELIHARAAN
                         </span>
 
                         <h3>
@@ -360,10 +360,10 @@
 
                     <div>
                         <span class="page-label">
-                            EQUIPMENT INFORMATION
+                            PERALATAN INFORMATION
                         </span>
 
-                        <h2>Informasi Equipment</h2>
+                        <h2>Informasi Peralatan</h2>
                     </div>
 
                 </div>
@@ -371,7 +371,7 @@
                 <div class="information-grid">
 
                     <div class="information-item">
-                        <span>Equipment Code</span>
+                        <span>Peralatan Code</span>
                         <strong id="infoCode">-</strong>
                     </div>
 
@@ -381,12 +381,12 @@
                     </div>
 
                     <div class="information-item">
-                        <span>Category</span>
+                        <span>Kategori</span>
                         <strong id="infoCategory">-</strong>
                     </div>
 
                     <div class="information-item">
-                        <span>Brand</span>
+                        <span>Merek</span>
                         <strong id="infoBrand">-</strong>
                     </div>
 
@@ -396,17 +396,17 @@
                     </div>
 
                     <div class="information-item">
-                        <span>Purchase Year</span>
+                        <span>Tahun Pembelian</span>
                         <strong id="infoPurchaseYear">-</strong>
                     </div>
 
                     <div class="information-item">
-                        <span>Laboratory Location</span>
+                        <span>Laboratory Lokasi</span>
                         <strong id="infoLocation">-</strong>
                     </div>
 
                     <div class="information-item">
-                        <span>Condition</span>
+                        <span>Kondisi</span>
                         <strong id="infoCondition">-</strong>
                     </div>
 
@@ -416,7 +416,7 @@
                     </div>
 
                     <div class="information-item">
-                        <span>Last Maintenance</span>
+                        <span>Last Pemeliharaan</span>
                         <strong id="infoMaintenance">-</strong>
                     </div>
 
@@ -436,11 +436,11 @@
                             RIWAYAT PERBAIKAN
                         </span>
 
-                        <h2>Riwayat Maintenance</h2>
+                        <h2>Riwayat Pemeliharaan</h2>
 
                         <p>
                             Riwayat seluruh kegiatan perawatan dan
-                            perbaikan equipment.
+                            perbaikan peralatan.
                         </p>
                     </div>
 
@@ -457,13 +457,13 @@
 
                         <strong id="totalServiceCount">0</strong>
 
-                        <small>kali maintenance</small>
+                        <small>kali pemeliharaan</small>
 
                     </div>
 
                     <div class="maintenance-summary-card">
 
-                        <span>Total Durasi Servis</span>
+                        <span>Total Durasi Perbaikan</span>
 
                         <strong id="totalServiceDuration">
                             0 detik
@@ -483,7 +483,7 @@
                             Belum ada
                         </strong>
 
-                        <small>tanggal maintenance terakhir</small>
+                        <small>tanggal pemeliharaan terakhir</small>
 
                     </div>
 
@@ -496,7 +496,7 @@
 
                     <div class="maintenance-history-heading">
 
-                        <h3>Detail Riwayat Perbaikan</h3>
+                        <h3>Riwayat Perbaikan</h3>
 
                         <p id="maintenanceHistoryCount">
                             0 catatan
@@ -552,7 +552,7 @@
                             SCORE ANALYSIS
                         </span>
 
-                        <h2>Health Score Breakdown</h2>
+                        <h2>Skor Kondisi Breakdown</h2>
                     </div>
 
                 </div>

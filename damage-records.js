@@ -103,13 +103,13 @@ async function initializeDamagePage() {
     catch (error) {
 
     console.error(
-        "Damage page error:",
+        "Kesalahan halaman laporan kerusakan:",
         error
     );
 
     showMessage(
-        "Gagal memuat halaman damage laporan: " +
-        (error.message || "Unknown error"),
+        "Gagal memuat halaman laporan kerusakan: " +
+        (error.message || "Kesalahan tidak diketahui"),
         "error"
     );
 
@@ -137,7 +137,7 @@ async function loadCurrentProfile() {
     if (error) {
 
         console.error(
-            "Profile error:",
+            "Kesalahan profil:",
             error
         );
 
@@ -159,17 +159,17 @@ async function loadCurrentProfile() {
 
 
     userName.textContent =
-        data.full_name || "User";
+        data.full_name || "Pengguna";
 
 
     userRole.textContent =
         data.role === "admin"
-            ? "Administrator"
-            : "Technician";
+            ? "Admin"
+            : "Teknisi";
 
 
     const initials =
-        (data.full_name || "User")
+        (data.full_name || "Pengguna")
             .split(" ")
             .map(word =>
                 word.charAt(0).toUpperCase()
@@ -238,7 +238,7 @@ async function loadEquipment() {
     if (error) {
 
         console.error(
-            "Equipment error:",
+            "Kesalahan mengambil peralatan:",
             error
         );
 
@@ -334,7 +334,7 @@ async function loadDamageRecords() {
     if (error) {
 
         console.error(
-            "Damage laporan error:",
+            "Kesalahan mengambil laporan kerusakan:",
             error
         );
 
@@ -364,6 +364,17 @@ async function loadDamageRecords() {
 
 }
 
+
+function getSafeDamageType(value) {
+    const text = String(value || "").trim();
+
+    // Menyembunyikan teks kode/skrip yang pernah tersimpan akibat pengujian.
+    if (/document\\s*\\.|innerHTML|<script|onerror\\s*=|javascript:/i.test(text)) {
+        return "Data kerusakan tidak valid";
+    }
+
+    return text || "-";
+}
 
 // =========================================
 // RENDER
@@ -446,7 +457,7 @@ function renderDamageRecords(
 
                             <td>
                                 ${escapeHtml(
-                                    item.damage_type
+                                    getSafeDamageType(item.damage_type)
                                 )}
                             </td>
 
@@ -854,7 +865,7 @@ async function saveDamage(event) {
     event.preventDefault();
 
     if (currentProfile?.role !== "admin") {
-        showMessage("Hanya Admin yang dapat menambahkan laporan kerusakan.", "error");
+        showMessage("Hanya Admin yang dapat mengelola laporan kerusakan.", "error");
         return;
     }
 
@@ -960,7 +971,7 @@ async function saveDamage(event) {
         if (error) {
 
             console.error(
-                "Save damage error:",
+                "Kesalahan menyimpan laporan kerusakan:",
                 error
             );
 
@@ -991,7 +1002,7 @@ async function saveDamage(event) {
     catch (error) {
 
         console.error(
-            "Save damage error:",
+            "Kesalahan menyimpan laporan kerusakan:",
             error
         );
 

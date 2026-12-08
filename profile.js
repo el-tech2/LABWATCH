@@ -47,7 +47,7 @@ async function loadProfile() {
 
         if (error) {
 
-            console.error("Profile error:", error);
+            console.error("Kesalahan profil:", error);
 
             throw error;
 
@@ -96,7 +96,7 @@ function renderProfile() {
         currentProfile?.name ||
         currentProfile?.username ||
         currentUser.email?.split("@")[0] ||
-        "User";
+        "Pengguna";
 
     // Username akun
     const username =
@@ -104,7 +104,7 @@ function renderProfile() {
     currentProfile?.username ||
     currentProfile?.name ||
     currentUser.email?.split("@")[0] ||
-    "User";
+    "Pengguna";
 
     // Role pengguna
     const role =
@@ -235,9 +235,9 @@ function formatRole(role) {
 
         admin: "Administrator",
 
-        technician: "Technician",
+        technician: "Teknisi",
 
-        user: "User"
+        user: "Pengguna"
 
     };
 

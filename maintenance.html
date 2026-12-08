@@ -1,5 +1,5 @@
 
-<!DOCJENIS html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -19,10 +19,10 @@
         </div>
 
         <div class="sidebar-section">
-            <span class="sidebar-title">MAIN MENU</span>
+            <span class="sidebar-title">MENU UTAMA</span>
 
             <a href="dashboard.html" class="nav-item">
-                <span>▦</span> Dashboard
+                <span>▦</span> Dasbor
             </a>
 
             <a href="equipment.html" class="nav-item">
@@ -30,7 +30,7 @@
             </a>
 
             <a href="damage.html" class="nav-item">
-                <span>⚠</span> Damage Records
+                <span>⚠</span> Laporan Kerusakan
             </a>
 
             <a href="maintenance.html" class="nav-item active">
@@ -39,15 +39,15 @@
         </div>
 
         <div class="sidebar-section">
-            <span class="sidebar-title">SYSTEM</span>
+            <span class="sidebar-title">SISTEM</span>
             <a href="profile.html" class="nav-item">
-                <span>👤</span> Profile
+                <span>👤</span> Profil
             </a>
         </div>
 
         <div class="sidebar-bottom">
             <button id="logoutButton" class="logout-button">
-                <span>↪</span> Logout
+                <span>↪</span> Keluar
             </button>
         </div>
     </aside>
@@ -58,7 +58,7 @@
         <!-- TOPBAR -->
         <header class="topbar">
             <div>
-                <span class="page-label">LABORATORY MANAGEMENT</span>
+                <span class="page-label">MANAJEMEN LABORATORIUM</span>
                 <h1>Pemeliharaan</h1>
             </div>
 
@@ -66,7 +66,7 @@
                 <div class="user-avatar" id="userAvatar">A</div>
                 <div class="user-details">
                     <div class="user-name" id="userName">admin</div>
-                    <div class="user-role" id="userRole">Administrator</div>
+                    <div class="user-role" id="userRole">Admin</div>
                 </div>
             </div>
         </header>
@@ -77,12 +77,12 @@
                 <span class="page-label">PENGELOLAAN PERBAIKAN</span>
                 <h2>Peralatan Pemeliharaan</h2>
                 <p>
-                    Catat dan pantau seluruh kegiatan maintenance
+                    Catat dan pantau seluruh kegiatan pemeliharaan
                     peralatan laboratorium.
                 </p>
             </div>
 
-            <button id="addPemeliharaanButton" class="primary-button">
+            <button id="addMaintenanceButton" class="primary-button">
                 + Tambah Pemeliharaan
             </button>
         </section>
@@ -96,25 +96,25 @@
 
                 <div class="maintenance-box">
                     <span>Total Pemeliharaan</span>
-                    <strong id="totalPemeliharaan">0</strong>
+                    <strong id="totalMaintenance">0</strong>
                     <small>seluruh histori</small>
                 </div>
 
                 <div class="maintenance-box">
                     <span>Pemeliharaan Bulan Ini</span>
-                    <strong id="monthlyPemeliharaan">0</strong>
+                    <strong id="monthlyMaintenance">0</strong>
                     <small>kegiatan bulan berjalan</small>
                 </div>
 
                 <div class="maintenance-box">
                     <span>Pemeliharaan Mendatang</span>
-                    <strong id="upcomingPemeliharaan">0</strong>
+                    <strong id="upcomingMaintenance">0</strong>
                     <small>jadwal berikutnya</small>
                 </div>
 
                 <div class="maintenance-box">
                     <span>Terlambat</span>
-                    <strong id="overduePemeliharaan">0</strong>
+                    <strong id="overdueMaintenance">0</strong>
                     <small>perlu diperiksa</small>
                 </div>
 
@@ -128,7 +128,7 @@
                 <input
                     type="text"
                     id="searchInput"
-                    placeholder="Cari equipment, teknisi, atau jenis maintenance..."
+                    placeholder="Cari peralatan, teknisi, atau jenis pemeliharaan..."
                 >
             </div>
 
@@ -144,7 +144,7 @@
                 </select>
 
                 <button id="resetFilterButton" class="secondary-button">
-                    Reset
+                    Atur Ulang
                 </button>
             </div>
         </section>
@@ -153,7 +153,7 @@
         <section class="equipment-card">
             <div class="table-header">
                 <h3>Riwayat Pemeliharaan</h3>
-                <p id="maintenanceCount">0 records</p>
+                <p id="maintenanceCount">0 data</p>
             </div>
 
             <div class="table-wrapper">
@@ -161,20 +161,21 @@
                     <thead>
                         <tr>
                             <th>NO</th>
-                            <th>DATE</th>
-                            <th>EQUIPMENT</th>
+                            <th>TANGGAL</th>
+                            <th>PERALATAN</th>
                             <th>JENIS</th>
                             <th>TEKNISI</th>
                             <th>DURASI</th>
                             <th>HASIL</th>
-                            <th>NEXT MAINTENANCE</th>
-                            <th>ACTION</th>
+                            <th>STATUS PROSES</th>
+                            <th>PEMELIHARAAN BERIKUTNYA</th>
+                            <th>AKSI</th>
                         </tr>
                     </thead>
 
                     <tbody id="maintenanceTableBody">
                         <tr>
-                            <td colspan="9" class="table-empty">
+                            <td colspan="10" class="table-empty">
                                 <div>
                                     <strong>Memuat data...</strong>
                                     <span>Mohon tunggu.</span>
@@ -197,7 +198,7 @@
         <div class="modal-header">
             <div>
                 <h3 id="modalTitle">Tambah Pemeliharaan</h3>
-                <p>Masukkan data maintenance equipment.</p>
+                <p>Masukkan data pemeliharaan peralatan.</p>
             </div>
 
             <button
@@ -212,7 +213,7 @@
             <div class="form-grid">
 
 
-                    <!-- DAMAGE REPORT -->
+                    <!-- LAPORAN KERUSAKAN -->
                     <div class="form-group full">
                         <label for="damageRecordId">
                             Laporan Kerusakan
@@ -225,13 +226,13 @@
                         </select>
 
                         <small>
-                            Pilih laporan kerusakan jika maintenance dilakukan
+                            Pilih laporan kerusakan jika pemeliharaan dilakukan
                             untuk menangani laporan tersebut.
                         </small>
                     </div>
 
 
-                <!-- EQUIPMENT -->
+                <!-- PERALATAN -->
                 <div class="form-group">
                     <label for="equipmentId">
                         Peralatan <span>*</span>
@@ -242,7 +243,7 @@
                     </select>
                 </div>
 
-                <!-- MAINTENANCE DATE -->
+                <!-- MAINTENANCE TANGGAL -->
                 <div class="form-group">
                     <label for="maintenanceDate">
                         Tanggal Pemeliharaan <span>*</span>
@@ -325,7 +326,7 @@
                     </small>
                 </div>
 
-                <!-- EQUIPMENT CONDITION AFTER MAINTENANCE -->
+                <!-- PERALATAN KONDISI AFTER MAINTENANCE -->
                 <div class="form-group full">
                     <label for="equipmentUsable">
                         Kondisi Alat Setelah Pemeliharaan
@@ -364,7 +365,7 @@
 
                     <textarea
                         id="description"
-                        placeholder="Jelaskan kerusakan atau pekerjaan maintenance yang dilakukan..."
+                        placeholder="Jelaskan kerusakan atau pekerjaan pemeliharaan yang dilakukan..."
                     ></textarea>
                 </div>
 
@@ -376,11 +377,11 @@
 
                     <textarea
                         id="result"
-                        placeholder="Tuliskan hasil atau kondisi equipment setelah maintenance..."
+                        placeholder="Tuliskan hasil atau kondisi peralatan setelah pemeliharaan..."
                     ></textarea>
                 </div>
 
-                <!-- NEXT MAINTENANCE -->
+                <!-- PEMELIHARAAN BERIKUTNYA -->
                 <div class="form-group">
                     <label for="nextPemeliharaanDate">
                         Pemeliharaan Berikutnya
@@ -388,7 +389,7 @@
 
                     <input
                         type="date"
-                        id="nextPemeliharaanDate"
+                        id="nextMaintenanceDate"
                     >
                 </div>
 
@@ -406,7 +407,7 @@
 
                 <button
                     type="submit"
-                    id="savePemeliharaanButton"
+                    id="saveMaintenanceButton"
                     class="primary-button"
                 >
                     Simpan Pemeliharaan

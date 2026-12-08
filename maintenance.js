@@ -121,7 +121,7 @@ async function initializeMaintenancePage() {
 
     } catch (error) {
         console.error(
-            "Maintenance initialization error:",
+            "Kesalahan saat membuka halaman pemeliharaan:",
             error
         );
 
@@ -144,19 +144,19 @@ async function loadCurrentProfile() {
         .single();
 
     if (error) {
-        console.error("Profile error:", error);
+        console.error("Kesalahan profil:", error);
         throw error;
     }
 
     currentProfile = data;
 
     document.getElementById("userName").textContent =
-        data.full_name || "User";
+        data.full_name || "Pengguna";
 
     document.getElementById("userRole").textContent =
         data.role === "admin"
             ? "Administrator"
-            : "Technician";
+            : "Teknisi";
 
     const initials = (data.full_name || "U")
         .split(" ")
@@ -179,7 +179,7 @@ async function loadEquipment() {
         .order("code", { ascending: true });
 
     if (error) {
-        console.error("Equipment error:", error);
+        console.error("Kesalahan peralatan:", error);
         throw error;
     }
 
@@ -196,7 +196,7 @@ function populateEquipmentSelect() {
     const select = document.getElementById("equipmentId");
 
     select.innerHTML = `
-        <option value="">Pilih Equipment</option>
+        <option value="">Pilih Peralatan</option>
     `;
 
     allEquipment.forEach(item => {
@@ -221,7 +221,7 @@ async function loadTechnicians() {
         .order("full_name", { ascending: true });
 
     if (error) {
-        console.error("Technician error:", error);
+        console.error("Kesalahan teknisi:", error);
         throw error;
     }
 
@@ -287,22 +287,8 @@ technicianNameInput.addEventListener("input", resolveTechnicianId);
 async function loadDamageRecords() {
     let query = client
         .from("damage_records")
-        .select(`
-            id,
-            equipment_id,
-            damage_type,
-            status,
-            assigned_to,
-            equipment:equipment_id (
-                id,
-                code,
-                name
-            )
-        `)
-        .eq("status", "diproses")
-        .order("damage_date", {
-            ascending: false
-        });
+        .select("id, equipment_id, damage_type, status, assigned_to")
+        .eq("status", "diproses");
 
     // Technician hanya melihat laporan
     // yang menjadi tanggung jawabnya.
@@ -316,15 +302,31 @@ async function loadDamageRecords() {
     const { data, error } = await query;
 
     if (error) {
-        console.error(
-            "Damage reports error:",
-            error
-        );
-
-        throw error;
+        console.error("Gagal memuat pilihan laporan kerusakan:", error);
+        allDamageRecords = [];
+        populateDamageRecordSelect();
+        return;
     }
 
     allDamageRecords = data || [];
+
+    const equipmentIds = [...new Set(allDamageRecords.map(row => row.equipment_id).filter(Boolean))];
+    if (equipmentIds.length) {
+        const { data: equipmentRows, error: equipmentError } = await client
+            .from("equipment")
+            .select("id, code, name")
+            .in("id", equipmentIds);
+
+        if (equipmentError) {
+            console.error("Gagal memuat peralatan untuk laporan:", equipmentError);
+        } else {
+            const equipmentMap = new Map((equipmentRows || []).map(row => [row.id, row]));
+            allDamageRecords = allDamageRecords.map(row => ({
+                ...row,
+                equipment: equipmentMap.get(row.equipment_id) || null
+            }));
+        }
+    }
 
     populateDamageRecordSelect();
 }
@@ -389,36 +391,55 @@ function populateDamageRecordSelect() {
 
 
 async function loadMaintenance() {
+    maintenanceTableBody.innerHTML = `
+        <tr><td colspan="10" class="table-loading">Memuat riwayat pemeliharaan...</td></tr>
+    `;
+
     const { data, error } = await client
         .from("maintenance_records")
-        .select(`
-            *,
-            equipment:equipment_id (
-                id,
-                code,
-                name
-            ),
-            technician:technician_id (
-                id,
-                full_name
-            )
-        `)
-        // Hanya tampilkan pekerjaan yang belum selesai.
-        .is("completed_at", null)
-        .order("maintenance_date", {
-            ascending: false
-        });
+        .select("*")
+        .order("maintenance_date", { ascending: false });
 
     if (error) {
-        console.error("Maintenance error:", error);
+        console.error("Gagal mengambil riwayat pemeliharaan:", error);
+        maintenanceTableBody.innerHTML = `
+            <tr><td colspan="10" class="table-loading error-text">
+                Gagal mengambil riwayat pemeliharaan. Periksa koneksi dan kebijakan akses basis data.
+            </td></tr>
+        `;
         throw error;
     }
 
     allMaintenance = data || [];
 
+    // Ambil nama peralatan dan teknisi secara terpisah agar relasi PostgREST
+    // tidak membuat seluruh halaman berhenti memuat jika relasi belum terbaca.
+    const equipmentIds = [...new Set(allMaintenance.map(row => row.equipment_id).filter(Boolean))];
+    const technicianIds = [...new Set(allMaintenance.map(row => row.technician_id).filter(Boolean))];
+
+    const [equipmentResult, technicianResult] = await Promise.all([
+        equipmentIds.length
+            ? client.from("equipment").select("id, code, name").in("id", equipmentIds)
+            : Promise.resolve({ data: [], error: null }),
+        technicianIds.length
+            ? client.from("profiles").select("id, full_name").in("id", technicianIds)
+            : Promise.resolve({ data: [], error: null })
+    ]);
+
+    if (equipmentResult.error) console.error("Gagal memuat nama peralatan:", equipmentResult.error);
+    if (technicianResult.error) console.error("Gagal memuat nama teknisi:", technicianResult.error);
+
+    const equipmentMap = new Map((equipmentResult.data || []).map(row => [row.id, row]));
+    const technicianMap = new Map((technicianResult.data || []).map(row => [row.id, row]));
+
+    allMaintenance = allMaintenance.map(row => ({
+        ...row,
+        equipment: equipmentMap.get(row.equipment_id) || null,
+        technician: technicianMap.get(row.technician_id) || null
+    }));
+
     renderOverview();
 }
-
 
 // =========================================
 // RENDER OVERVIEW
@@ -515,18 +536,15 @@ function applyFilters() {
 
 function renderMaintenance(maintenanceList) {
     maintenanceCount.textContent =
-        `${maintenanceList.length} records`;
+        `${maintenanceList.length} data`;
 
     if (maintenanceList.length === 0) {
         maintenanceTableBody.innerHTML = `
             <tr>
-                <td colspan="9" class="table-empty">
+                <td colspan="10" class="table-empty">
                     <div>
-                        <strong>Tidak ada pekerjaan maintenance aktif</strong>
-                        <span>
-                            Semua pekerjaan maintenance telah selesai
-                            atau belum ada pekerjaan baru.
-                        </span>
+                        <strong>Belum ada riwayat pemeliharaan</strong>
+                        <span>Data pemeliharaan akan muncul setelah disimpan.</span>
                     </div>
                 </td>
             </tr>
@@ -600,6 +618,12 @@ const canDelete =
                                 ${escapeHtml(equipmentCondition)}
                             </small>
                         </div>
+                    </td>
+
+                    <td>
+                        <span class="status-badge ${item.completed_at ? "status-active" : "status-warning"}">
+                            ${item.completed_at ? "Selesai" : "Dalam Proses"}
+                        </span>
                     </td>
 
                     <td>
@@ -835,7 +859,10 @@ function getDurationText(item) {
     }
 
     if (!item.completed_at) {
-        return "Sedang berlangsung";
+        return calculateDuration(
+            item.started_at,
+            new Date().toISOString()
+        ) || "Sedang berlangsung";
     }
 
     return (
@@ -897,7 +924,7 @@ function openAddModal() {
 
     editingMaintenanceId = null;
 
-    modalTitle.textContent = "Tambah Maintenance";
+    modalTitle.textContent = "Tambah Pemeliharaan";
 
     maintenanceForm.reset();
 
@@ -936,7 +963,7 @@ function openAddModal() {
     updateDurationPreview();
 
     saveMaintenanceButton.textContent =
-        "Simpan Maintenance";
+        "Simpan Pemeliharaan";
 
     maintenanceModal.classList.remove("hidden");
 }
@@ -1257,7 +1284,7 @@ async function saveMaintenance(event) {
             if (error) throw error;
 
             showMessage(
-                "Maintenance berhasil diperbarui.",
+                "Data pemeliharaan berhasil diperbarui.",
                 "success"
             );
 
@@ -1269,7 +1296,7 @@ async function saveMaintenance(event) {
             if (error) throw error;
 
             showMessage(
-                "Maintenance berhasil ditambahkan.",
+                "Data pemeliharaan berhasil ditambahkan.",
                 "success"
             );
         }
@@ -1320,7 +1347,7 @@ return;
     }
 
     const confirmed = confirm(
-        "Apakah kamu yakin ingin menghapus maintenance record ini?"
+        "Apakah kamu yakin ingin menghapus data pemeliharaan ini?"
     );
 
     if (!confirmed) return;
@@ -1380,10 +1407,10 @@ function closeModal() {
     durationPreview.textContent =
         "Durasi akan dihitung otomatis setelah waktu selesai diisi.";
 
-    modalTitle.textContent = "Tambah Maintenance";
+    modalTitle.textContent = "Tambah Pemeliharaan";
 
     saveMaintenanceButton.textContent =
-        "Simpan Maintenance";
+        "Simpan Pemeliharaan";
 }
 
 closeModalButton.addEventListener("click", closeModal);
@@ -1496,7 +1523,7 @@ function setSaveLoading(loading) {
         ? "Menyimpan..."
         : editingMaintenanceId
             ? "Simpan Perubahan"
-            : "Simpan Maintenance";
+            : "Simpan Pemeliharaan";
 }
 
 // =========================================

@@ -83,10 +83,10 @@ async function loadUserInfo(userId) {
     if (error) throw error;
 
     document.getElementById("userName").textContent =
-        data.full_name || "User";
+        data.full_name || "Pengguna";
 
     document.getElementById("userRole").textContent =
-        data.role === "admin" ? "Administrator" : "Technician";
+        data.role === "admin" ? "Administrator" : "Teknisi";
 
     document.getElementById("userAvatar").textContent =
         getInitials(data.full_name);
@@ -95,7 +95,7 @@ async function loadUserInfo(userId) {
 function renderDamageDetail(item, technician) {
 
     document.getElementById("detailDamageType").textContent =
-        item.damage_type || "-";
+        (/document\\s*\\.|innerHTML|<script|onerror\\s*=|javascript:/i.test(String(item.damage_type || "")) ? "Data kerusakan tidak valid" : (item.damage_type || "-"));
 
     document.getElementById("detailEquipment").textContent =
         `${item.equipment?.code || "-"} - ${item.equipment?.name || "-"}`;
@@ -131,7 +131,7 @@ function renderDamageDetail(item, technician) {
         technician?.full_name || "Belum ditugaskan";
 
     document.getElementById("detailTechnicianRole").textContent =
-        technician ? "Technician" : "Laporan belum diambil";
+        technician ? "Teknisi" : "Laporan belum diambil";
 
     document.getElementById("technicianAvatar").textContent =
         technician ? getInitials(technician.full_name) : "?";
@@ -185,7 +185,7 @@ function formatStatus(value) {
 
 function getInitials(name) {
 
-    return (name || "User")
+    return (name || "Pengguna")
         .split(" ")
         .map(word => word.charAt(0).toUpperCase())
         .join("")

@@ -120,12 +120,12 @@ async function loadUserInfo(userId) {
     }
 
     document.getElementById("userName").textContent =
-        data.full_name || "User";
+        data.full_name || "Pengguna";
 
     document.getElementById("userRole").textContent =
         data.role === "admin"
             ? "Administrator"
-            : "Technician";
+            : "Teknisi";
 
     document.getElementById("userAvatar").textContent =
         getInitials(data.full_name);
@@ -367,7 +367,7 @@ function getEquipmentConditionText(value) {
 
 function getInitials(name) {
 
-    return (name || "User")
+    return (name || "Pengguna")
         .split(" ")
         .map(word =>
             word.charAt(0).toUpperCase()

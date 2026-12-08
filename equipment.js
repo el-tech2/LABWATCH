@@ -73,7 +73,7 @@ async function loadCurrentProfile() {
         .single();
 
     if (error) {
-        console.error("Profile error:", error);
+        console.error("Kesalahan profil:", error);
         showMessage("Data profile tidak ditemukan.", "error");
         return;
     }
@@ -84,7 +84,7 @@ async function loadCurrentProfile() {
         data.full_name;
 
     document.getElementById("userRole").textContent =
-        data.role === "admin" ? "Administrator" : "Technician";
+        data.role === "admin" ? "Administrator" : "Teknisi";
 
     const initials = data.full_name
         .split(" ")
@@ -155,12 +155,19 @@ async function loadEquipment() {
     } else {
         (maintenanceRows || []).forEach(record => {
             if (!maintenanceStats[record.equipment_id]) {
-                maintenanceStats[record.equipment_id] = { count: 0, activeStartedAt: null };
+                maintenanceStats[record.equipment_id] = { count: 0, activeStartedAt: null, lastDurationDays: null, latestCompletedAt: null };
             }
+            const stats = maintenanceStats[record.equipment_id];
             if (record.completed_at) {
-                maintenanceStats[record.equipment_id].count += 1;
+                stats.count += 1;
+                if (!stats.latestCompletedAt || new Date(record.completed_at) > new Date(stats.latestCompletedAt)) {
+                    stats.latestCompletedAt = record.completed_at;
+                    stats.lastDurationDays = record.started_at
+                        ? Math.max(1, Math.ceil((new Date(record.completed_at) - new Date(record.started_at)) / 86400000))
+                        : null;
+                }
             } else if (record.started_at) {
-                maintenanceStats[record.equipment_id].activeStartedAt = record.started_at;
+                stats.activeStartedAt = record.started_at;
             }
         });
     }
@@ -224,10 +231,10 @@ function renderEquipment(equipmentList) {
                 </div>
             `;
 
-            const stats = maintenanceStats[item.id] || { count: 0, activeStartedAt: null };
+            const stats = maintenanceStats[item.id] || { count: 0, activeStartedAt: null, lastDurationDays: null };
             const repairDays = stats.activeStartedAt
                 ? Math.max(1, Math.ceil((Date.now() - new Date(stats.activeStartedAt).getTime()) / 86400000))
-                : 0;
+                : stats.lastDurationDays;
 
             return `
                 <tr>
@@ -379,7 +386,7 @@ function applyDashboardFilterFromUrl() {
 function openAddModal() {
     if (currentProfile?.role !== "admin") {
         showMessage(
-            "Hanya Admin yang dapat menambah equipment.",
+            "Hanya Admin yang dapat menambahkan peralatan.",
             "error"
         );
         return;
@@ -387,8 +394,8 @@ function openAddModal() {
 
     editingEquipmentId = null;
 
-    modalTitle.textContent = "Tambah Equipment";
-    saveEquipmentButton.textContent = "Simpan Equipment";
+    modalTitle.textContent = "Tambah Peralatan";
+    saveEquipmentButton.textContent = "Simpan Peralatan";
 
     equipmentForm.reset();
 
@@ -428,7 +435,7 @@ async function editEquipment(equipmentId) {
 
     editingEquipmentId = equipment.id;
 
-    modalTitle.textContent = "Edit Equipment";
+    modalTitle.textContent = "Ubah Peralatan";
     saveEquipmentButton.textContent = "Simpan Perubahan";
 
     document.getElementById("equipmentId").value =
@@ -885,7 +892,7 @@ function setSaveLoading(loading) {
         saveEquipmentButton.textContent =
             editingEquipmentId
                 ? "Simpan Perubahan"
-                : "Simpan Equipment";
+                : "Simpan Peralatan";
     }
 }
 
