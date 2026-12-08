@@ -213,40 +213,30 @@
             <div class="form-grid">
 
 
-                    <!-- LAPORAN KERUSAKAN -->
-                    <div class="form-group full">
-                        <label for="damageRecordId">
-                            Laporan Kerusakan
-                        </label>
-
-                        <input
-                            type="text"
-                            id="damageRecordSearch"
-                            list="damageRecordOptions"
-                            placeholder="Cari kode peralatan atau jenis kerusakan..."
-                            autocomplete="off"
-                        >
-                        <datalist id="damageRecordOptions"></datalist>
-                        <select id="damageRecordId" class="visually-hidden-select" aria-hidden="true" tabindex="-1">
-                            <option value="">Tidak terkait laporan kerusakan</option>
-                        </select>
-
-                        <small>
-                            Pilih laporan kerusakan jika pemeliharaan dilakukan
-                            untuk menangani laporan tersebut.
-                        </small>
-                    </div>
-
-
-                <!-- PERALATAN -->
-                <div class="form-group">
-                    <label for="equipmentId">
-                        Peralatan <span>*</span>
+                <!-- LAPORAN KERUSAKAN -->
+                <div class="form-group full">
+                    <label for="damageRecordSearch">
+                        Laporan Kerusakan <span>*</span>
                     </label>
 
-                    <select id="equipmentId" required>
-                        <option value="">Pilih Peralatan</option>
+                    <input
+                        type="text"
+                        id="damageRecordSearch"
+                        list="damageRecordOptions"
+                        placeholder="Cari kode peralatan atau jenis kerusakan..."
+                        autocomplete="off"
+                        required
+                    >
+                    <datalist id="damageRecordOptions"></datalist>
+                    <select id="damageRecordId" class="visually-hidden-select" aria-hidden="true" tabindex="-1" required>
+                        <option value="">Pilih laporan kerusakan</option>
                     </select>
+                    <input type="hidden" id="equipmentId">
+
+                    <small>
+                        Hanya laporan berstatus diproses yang ditugaskan kepada teknisi yang sedang masuk.
+                        Peralatan akan mengikuti laporan yang dipilih secara otomatis.
+                    </small>
                 </div>
 
                 <!-- MAINTENANCE TANGGAL -->

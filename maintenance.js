@@ -197,20 +197,10 @@ async function loadEquipment() {
 // =========================================
 
 function populateEquipmentSelect() {
-    const select = document.getElementById("equipmentId");
-
-    select.innerHTML = `
-        <option value="">Pilih Peralatan</option>
-    `;
-
-    allEquipment.forEach(item => {
-        const option = document.createElement("option");
-
-        option.value = item.id;
-        option.textContent = `${item.code} - ${item.name}`;
-
-        select.appendChild(option);
-    });
+    // Peralatan tidak dipilih terpisah.
+    // equipment_id diisi otomatis dari laporan kerusakan yang dipilih.
+    const hiddenEquipmentId = document.getElementById("equipmentId");
+    if (hiddenEquipmentId) hiddenEquipmentId.value = "";
 }
 
 // =========================================
@@ -295,10 +285,9 @@ async function loadDamageRecords() {
             .select("id, equipment_id, damage_type, status, assigned_to")
             .eq("status", "diproses");
 
-        // Teknisi hanya melihat laporan yang ditugaskan kepadanya.
-        if (currentProfile?.role === "technician") {
-            query = query.eq("assigned_to", currentUser.id);
-        }
+        // Pilihan hanya berisi laporan yang sudah diambil dan ditugaskan
+        // kepada teknisi yang sedang masuk.
+        query = query.eq("assigned_to", currentUser.id);
 
         const { data, error } = await query;
         if (error) throw error;
@@ -360,7 +349,7 @@ function syncDamageRecordFromSearch() {
     const typed = damageRecordSearch.value.trim().toLocaleLowerCase("id-ID");
     if (!typed) {
         damageRecordSelect.value = "";
-        document.getElementById("equipmentId").disabled = false;
+        document.getElementById("equipmentId").value = "";
         return;
     }
 
@@ -374,16 +363,14 @@ function syncDamageRecordFromSearch() {
     }
 
     damageRecordSelect.value = String(selected.id);
-    const equipmentSelect = document.getElementById("equipmentId");
-    equipmentSelect.value = String(selected.equipment_id || "");
-    equipmentSelect.disabled = true;
+    document.getElementById("equipmentId").value = String(selected.equipment_id || "");
 }
 
 damageRecordSearch.addEventListener("input", syncDamageRecordFromSearch);
 damageRecordSearch.addEventListener("change", syncDamageRecordFromSearch);
 
 function populateDamageRecordSelect() {
-    damageRecordSelect.innerHTML = '<option value="">Tidak terkait laporan kerusakan</option>';
+    damageRecordSelect.innerHTML = '<option value="">Pilih laporan kerusakan</option>';
     damageRecordOptions.innerHTML = "";
 
     allDamageRecords.forEach(item => {
@@ -409,13 +396,8 @@ function setDamageRecordSelection(damageId) {
     const selected = allDamageRecords.find(item => String(item.id) === String(damageId));
     damageRecordSelect.value = selected ? String(selected.id) : "";
     damageRecordSearch.value = selected ? getDamageRecordLabel(selected) : "";
-    const equipmentSelect = document.getElementById("equipmentId");
-    if (selected) {
-        equipmentSelect.value = String(selected.equipment_id || "");
-        equipmentSelect.disabled = true;
-    } else {
-        equipmentSelect.disabled = false;
-    }
+    const equipmentIdInput = document.getElementById("equipmentId");
+    equipmentIdInput.value = selected ? String(selected.equipment_id || "") : "";
 }
 
 
@@ -966,7 +948,6 @@ async function openAddModal() {
     damageRecordSearch.value = "";
     await loadDamageRecords();
 
-    document.getElementById("equipmentId").disabled = false;
 
     const now = new Date();
 
@@ -983,7 +964,6 @@ async function openAddModal() {
     startedAtInput.required = true;
     equipmentUsableInput.required = false;
 
-    document.getElementById("equipmentId").disabled = false;
     document.getElementById("maintenanceType").disabled = false;
 
     technicianNameInput.value = "";
@@ -1108,7 +1088,6 @@ if (item.technician_id !== currentUser.id) {
     // Teknisi tidak boleh mengganti identitasnya.
     technicianNameInput.readOnly = !isAdmin;
 
-    document.getElementById("equipmentId").disabled = false;
     document.getElementById("maintenanceType").disabled = false;
 
     updateDurationPreview();
@@ -1181,8 +1160,20 @@ async function saveMaintenance(event) {
     return;
 }
 
-    const equipmentId =
-        document.getElementById("equipmentId").value;
+    const selectedDamageRecord = allDamageRecords.find(
+        item => String(item.id) === String(damageRecordSelect.value)
+    );
+
+    if (!selectedDamageRecord) {
+        showMessage(
+            "Pilih laporan kerusakan yang sudah ditugaskan kepada akun teknisi ini.",
+            "error"
+        );
+        return;
+    }
+
+    const equipmentId = String(selectedDamageRecord.equipment_id || "");
+    document.getElementById("equipmentId").value = equipmentId;
 
     const maintenanceDate =
         document.getElementById("maintenanceDate").value;
@@ -1210,6 +1201,7 @@ async function saveMaintenance(event) {
     // Validasi field wajib.
     if (
         !equipmentId ||
+        !damageRecordSelect.value ||
         !maintenanceDate ||
         !maintenanceType ||
         !technicianId
@@ -1441,7 +1433,6 @@ function closeModal() {
     document.getElementById("technicianId").disabled =
         currentProfile?.role === "technician";
 
-    document.getElementById("equipmentId").disabled = false;
     document.getElementById("maintenanceType").disabled = false;
 
     durationPreview.textContent =

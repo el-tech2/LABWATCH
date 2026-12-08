@@ -1,0 +1,19 @@
+LABWATCH - PERBAIKAN TERBARU
+
+1. Buka folder ini di VS Code.
+2. Pastikan supabase.js masih berisi URL dan anon/publishable key milik project Supabase kamu.
+3. Nama tabel yang digunakan kode sudah disesuaikan dengan tabel pada screenshot Supabase:
+   - profiles
+   - equipment
+   - damage_records
+   - maintenance_records
+   - equipment_code_counter (jika dipakai oleh kode lama)
+4. Jalankan file PENGATURAN_RLS_LAPORAN_KERUSAKAN.sql satu kali di Supabase SQL Editor.
+   File tersebut membatasi INSERT laporan kerusakan hanya untuk Admin.
+5. Jalankan melalui Live Server dan uji halaman Peralatan, Laporan Kerusakan, serta Pemeliharaan.
+
+Catatan:
+- Riwayat pemeliharaan kini mengambil seluruh baris dari maintenance_records, lalu menampilkan status "Dalam Proses" atau "Selesai" berdasarkan completed_at.
+- Teks kode/skrip yang tersimpan pada kolom damage_type akan ditampilkan sebagai "Data kerusakan tidak valid", bukan sebagai kode.
+- Data database tidak dihapus atau diubah otomatis.
+- Penghapusan pengguna Auth Supabase tidak diubah oleh ZIP ini. Jika penghapusan pengguna gagal, periksa relasi foreign key pada tabel yang merujuk profiles/auth.users sebelum menghapus akun agar riwayat tidak rusak.
